@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>โรงพยาบาลปิยะเวชช์ บ่อวิน</title>
+  <meta name="description" content="โรงพยาบาลปิยะเวชช์ บ่อวิน เปิดให้บริการ 24 ชั่วโมง ดูข้อมูลบริการทางการแพทย์ ตรวจสุขภาพ นัดหมาย และเส้นทางมาโรงพยาบาล">
+  <meta name="theme-color" content="#075e58">
+  <link rel="icon" type="image/png" href="assets/photo/logo.png">
+  <link rel="stylesheet" href="assets/theme-switch.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+  <!-- theme-switch -->
+  <div class="theme-switch" role="navigation" aria-label="เลือกแบบเว็บไซต์">
+    <div class="switch-inner">
+      <span class="hours">เปิดให้บริการตลอด 24 ชั่วโมง</span>
+      <a href="../classic/index.html">แบบที่ 1<small>ออกแบบครั้งแรก</small></a>
+      <a href="../index.html">แบบที่ 2<small>ออกแบบใหม่</small></a>
+      <a href="../luxury/index.html">แบบที่ 3<small>Luxury (ร่าง)</small></a>
+      <a href="../premium/index.html" aria-current="true">แบบที่ 4<small>Premium โดย ChatGPT</small></a>
+    </div>
+  </div>
+  <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <img src="assets/photo/logo.png" alt="" width="640" height="403">
+        <span><span class="brand-prefix">โรงพยาบาล</span>ปิยะเวชช์ บ่อวิน<small lang="en">PIYAVEJJ BOWIN HOSPITAL</small></span>
+      </a>
+      <nav id="primary" aria-label="เมนูหลัก">
+        <a href="index.html" aria-current="page">หน้าแรก</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <div class="submenu">
+          <a href="services.html">บริการทางการแพทย์</a>
+          <button aria-label="เมนูบริการ" aria-expanded="false" aria-controls="services-menu"><svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+          <div class="drop" id="services-menu" hidden>
+            <a href="services.html#checkup">ตรวจสุขภาพ</a>
+            <a href="services.html#maternity">แผนกห้องคลอด</a>
+            <a href="services.html#surgery">ศัลยกรรมและห้องผ่าตัด</a>
+            <a href="services.html#social">สิทธิประกันสังคม</a>
+          </div>
+        </div>
+        <a href="standards.html">มาตรฐานบริการ</a>
+        <a href="contact.html">ติดต่อเรา</a>
+      </nav>
+      <div class="tools">
+        <button class="search-toggle" aria-label="ค้นหาในเว็บไซต์" aria-haspopup="dialog"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24"><path d="M18.5 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16.3 16.3 22 22"/></svg></button>
+        <a class="btn call" href="tel:038345111" aria-label="โทร 038 345 111"><svg aria-hidden="true" class="icon i-phone" viewBox="0 0 24 24"><path d="M7.3 3.2a1.5 1.5 0 0 0-1.9-.8L3 3.6c-1.8.9.2 7.7 5.3 12.5s11 6.3 12.1 4.9l1.2-2.6a1.6 1.6 0 0 0-.8-2l-4.1-1.9c-.8-.4-1.4 0-2 .7l-1.2 1.3a17 17 0 0 1-6-6.1L9 9.1c.5-.5.7-1.2.3-2Z"/></svg><span>038 345 111</span></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary" aria-label="เมนูหลัก"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-label="แนะนำโรงพยาบาล" aria-roledescription="สไลด์">
+      <div class="hero-art" aria-hidden="true">
+        <img class="physician current" src="assets/photo/physician.webp" fetchpriority="high" alt="">
+        <img class="consultation" src="assets/photo/consultation.webp" fetchpriority="low" alt="">
+        <img class="family" src="assets/photo/family.webp" fetchpriority="low" alt="">
+        <svg class="traces" viewBox="0 0 660 450" preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="shimmer" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop stop-color="#c59c4e" stop-opacity="0"/>
+              <stop offset=".48" stop-color="#d5ad5c"/>
+              <stop offset=".72" stop-color="#fff4c6"/>
+              <stop offset="1" stop-color="#ddb155" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 450Q568 410 660 0" stroke="url(#shimmer)" stroke-width="2"/>
+          <path d="M0 430Q538 424 680 35" stroke="url(#shimmer)" stroke-width="1"/>
+          <path d="M42 449Q564 415 680 45" stroke="white" stroke-opacity=".8"/>
+        </svg>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="slides">
+          <div class="slide current" role="group" aria-label="1 จาก 3">
+            <p class="kicker" lang="en">Piyavejj Bowin Hospital</p>
+            <h1>สุขภาพของคุณ<span>คือหัวใจของเรา</span></h1>
+            <p class="intro">ทีมแพทย์และพยาบาลพร้อมดูแลคุณ<br>เปิดให้บริการตลอด 24 ชั่วโมง</p>
+            <div class="actions">
+              <a class="btn" href="contact.html" data-appointment><svg aria-hidden="true" class="icon i-calendar" viewBox="0 0 24 24"><path d="M3 8.5h18m-14-6v4m10-4v4M5.5 4.5h13A2.5 2.5 0 0 1 21 7v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2.5 2.5 0 0 1 2.5-2.5ZM8.5 14.5l2.5 2.4 4.6-4.7"/></svg>นัดหมายแพทย์</a>
+              <a class="btn outline" href="services.html">บริการของเรา <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div class="slide" inert role="group" aria-label="2 จาก 3">
+            <p class="kicker" lang="en">Preventive Care</p>
+            <h2>ใส่ใจวันนี้<span>เพื่อสุขภาพที่ดี</span></h2>
+            <p class="intro">บริการตรวจสุขภาพก่อนเริ่มงาน<br>และตรวจสุขภาพพนักงานในองค์กร</p>
+            <div class="actions">
+              <a class="btn" href="contact.html" data-appointment><svg aria-hidden="true" class="icon i-calendar" viewBox="0 0 24 24"><path d="M3 8.5h18m-14-6v4m10-4v4M5.5 4.5h13A2.5 2.5 0 0 1 21 7v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2.5 2.5 0 0 1 2.5-2.5ZM8.5 14.5l2.5 2.4 4.6-4.7"/></svg>นัดหมายแพทย์</a>
+              <a class="btn outline" href="services.html#checkup">ดูรายการตรวจ <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div class="slide" inert role="group" aria-label="3 จาก 3">
+            <p class="kicker" lang="en">Mother & Baby</p>
+            <h2>เคียงข้างคุณแม่<span>ต้อนรับชีวิตใหม่</span></h2>
+            <p class="intro">ดูแลคุณแม่และลูกน้อยในวันคลอด<br>โดยทีมสูตินรีเวชของโรงพยาบาล</p>
+            <div class="actions">
+              <a class="btn" href="contact.html" data-appointment><svg aria-hidden="true" class="icon i-calendar" viewBox="0 0 24 24"><path d="M3 8.5h18m-14-6v4m10-4v4M5.5 4.5h13A2.5 2.5 0 0 1 21 7v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2.5 2.5 0 0 1 2.5-2.5ZM8.5 14.5l2.5 2.4 4.6-4.7"/></svg>นัดหมายแพทย์</a>
+              <a class="btn outline" href="services.html#maternity">แผนกห้องคลอด <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="circle" aria-label="สไลด์ก่อนหน้า" data-move="-1"><svg aria-hidden="true" class="icon i-prev" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+          <button class="circle" aria-label="สไลด์ถัดไป" data-move="1"><svg aria-hidden="true" class="icon i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <span class="count">01</span>
+          <div class="track"><div></div></div>
+          <span class="total">03</span>
+          <button class="toggle-play" aria-label="หยุดสไลด์"><svg aria-hidden="true" class="icon i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14"/></svg><svg aria-hidden="true" class="icon i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap quick" aria-label="บริการที่ใช้บ่อย">
+      <a href="services.html">
+        <svg aria-hidden="true" class="line-art" viewBox="0 0 48 48"><path d="M10 7H7a3 3 0 0 0-3 3v9a11 11 0 0 0 22 0v-9a3 3 0 0 0-3-3h-3M15 30v3a11 11 0 0 0 22 0v-6M5 23q10 7 20 0"/><path class="detail" d="M10 5v5m10-5v5m22 11a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM37 21h.1"/></svg>
+        <span>แผนกและบริการ<small>เลือกบริการที่ต้องการ</small></span>
+        <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+      <a href="services.html#checkup">
+        <svg aria-hidden="true" class="line-art" viewBox="0 0 48 48"><path d="M17 8h-6a4 4 0 0 0-4 4v27a4 4 0 0 0 4 4h25a4 4 0 0 0 4-4V12a4 4 0 0 0-4-4h-6M14 36h14"/><path class="detail" d="M18 6h3a3 3 0 0 1 6 0h3v6H18ZM13 25h5l3-6 5 12 3-6h5"/></svg>
+        <span>ตรวจสุขภาพ<small>บุคคลและองค์กร</small></span>
+        <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+      <a href="services.html#social">
+        <svg aria-hidden="true" class="line-art" viewBox="0 0 48 48"><path d="M24 3c5 4 12 7 17 7v12c0 11-8 18-17 23C15 40 7 33 7 22V10c5 0 12-3 17-7Z"/><path class="detail" d="M24 32c-4-4-10-7-10-12a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-6 8-10 12Z"/></svg>
+        <span>สิทธิประกันสังคม<small>ข้อมูลผู้ประกันตน</small></span>
+        <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+      <a href="contact.html#map">
+        <svg aria-hidden="true" class="line-art" viewBox="0 0 48 48"><path d="M38 17c0 9-14 22-14 22S10 26 10 17a14 14 0 1 1 28 0ZM13 34c-6 1-10 3-10 5 0 3 9 6 21 6s21-3 21-6c0-2-4-4-10-5"/><path class="detail" d="M30 17a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z"/></svg>
+        <span>การเดินทาง<small>แผนที่โรงพยาบาล</small></span>
+        <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+    </nav>
+
+    <section class="wrap block featured" id="services">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="kicker" lang="en">Medical Services</p>
+          <h2>บริการทางการแพทย์</h2>
+        </div>
+        <a class="text-link" href="services.html">ดูบริการทั้งหมด <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="selection">
+        <a href="services.html#checkup" data-reveal>
+          <div class="service-photo"><img class="screening" src="assets/photo/screening.webp" loading="lazy" alt=""></div>
+          <div class="caption">
+            <div><h3>ตรวจสุขภาพ</h3><p>ตรวจสุขภาพก่อนเริ่มงานและตรวจสุขภาพพนักงาน</p></div>
+            <span class="circle"><svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          </div>
+        </a>
+        <a href="services.html#maternity" data-reveal>
+          <div class="service-photo"><img class="family" src="assets/photo/family.webp" loading="lazy" alt=""></div>
+          <div class="caption">
+            <div><h3>แผนกห้องคลอด</h3><p>ดูแลคุณแม่และลูกน้อยโดยทีมสูตินรีเวช</p></div>
+            <span class="circle"><svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          </div>
+        </a>
+        <a href="services.html#surgery" data-reveal>
+          <div class="service-photo"><img class="surgery" src="assets/photo/surgery.webp" loading="lazy" alt=""></div>
+          <div class="caption">
+            <div><h3>ศัลยกรรมและห้องผ่าตัด</h3><p>บริการผ่าตัดทั่วไป สูตินรีเวช และกระดูกและข้อ</p></div>
+            <span class="circle"><svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="wrap">
+        <div class="story-photo" data-reveal>
+          <img src="assets/photo/consultation.webp" loading="lazy" alt="ภาพประกอบแพทย์รับฟังผู้ป่วย">
+        </div>
+        <div data-reveal>
+          <p class="kicker" lang="en">Piyavejj Bowin Hospital</p>
+          <h2>มุ่งเป็นหนึ่งในใจคุณ</h2>
+          <p>ตั้งแต่การตรวจสุขภาพก่อนเริ่มงาน จนถึงวันที่ครอบครัวมีสมาชิกใหม่ เราพร้อมดูแลชาวบ่อวินในทุกช่วงชีวิต</p>
+          <div class="figures">
+            <div><b>24</b> ชั่วโมง<small>เปิดให้บริการ</small></div>
+            <div><b>55</b> เตียง<small>รองรับผู้ป่วยใน</small></div>
+            <div><b>4</b> แห่ง<small>โรงพยาบาลในเครือ</small></div>
+          </div>
+          <div class="actions">
+            <a class="text-link" href="about.html">รู้จักโรงพยาบาล <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a class="text-link" href="standards.html">มาตรฐานบริการ <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="wrap">
+        <div>
+          <p class="kicker" lang="en">Get in touch</p>
+          <h2>พร้อมดูแลคุณตลอด 24 ชั่วโมง</h2>
+        </div>
+        <div class="actions">
+          <a class="btn" href="contact.html" data-appointment><svg aria-hidden="true" class="icon i-calendar" viewBox="0 0 24 24"><path d="M3 8.5h18m-14-6v4m10-4v4M5.5 4.5h13A2.5 2.5 0 0 1 21 7v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2.5 2.5 0 0 1 2.5-2.5ZM8.5 14.5l2.5 2.4 4.6-4.7"/></svg>นัดหมายแพทย์</a>
+          <a class="btn outline" href="contact.html#map"><svg aria-hidden="true" class="icon i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>แผนที่และการเดินทาง</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot-columns">
+        <div>
+          <a class="brand" href="index.html">
+            <img src="assets/photo/logo.png" alt="" width="640" height="403">
+            <span><span class="brand-prefix">โรงพยาบาล</span>ปิยะเวชช์ บ่อวิน<small lang="en">PIYAVEJJ BOWIN HOSPITAL</small></span>
+          </a>
+          <p>28/8 หมู่ 8 ตำบลบ่อวิน อำเภอศรีราชา<br>จังหวัดชลบุรี 20230</p>
+          <a class="footer-map" href="contact.html#map">แผนที่และการเดินทาง <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div>
+          <h2>ข้อมูลโรงพยาบาล</h2>
+          <a href="about.html">เกี่ยวกับเรา</a>
+          <a href="standards.html">มาตรฐานบริการ</a>
+          <a href="statistics.html">สถิติการให้บริการ</a>
+        </div>
+        <div>
+          <h2>สำหรับผู้รับบริการ</h2>
+          <a href="services.html">บริการทางการแพทย์</a>
+          <a href="services.html#social">สิทธิประกันสังคม</a>
+          <a href="contact.html" data-appointment>นัดหมายแพทย์</a>
+        </div>
+        <div>
+          <h2>ติดต่อเรา</h2>
+          <a href="tel:038345111">038 345 111</a>
+          <a href="tel:038345333">038 345 333</a>
+          <a href="mailto:piyavejj@gmail.com">piyavejj@gmail.com</a>
+          <a href="https://www.facebook.com/piyavejj.group">Facebook <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© Piyavejj Bowin Hospital</span>
+        <span>ภาพบุคคลเป็นภาพประกอบที่สร้างขึ้นด้วย AI</span>
+        <a class="circle" href="#top" aria-label="กลับด้านบน"><svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

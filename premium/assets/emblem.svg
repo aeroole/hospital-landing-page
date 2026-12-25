@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="jade" x2="1" y2="1">
+      <stop stop-color="#16947e"/><stop offset="1" stop-color="#00524c"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#e7c580"/><stop offset="1" stop-color="#aa772c"/>
+    </linearGradient>
+    <path id="petal" d="M21 2h12c5.5 0 9 3.5 9 9v9H31c-5 0-8.5 2.5-10 7Z"/>
+  </defs>
+  <g fill="url(#jade)">
+    <use href="#petal"/>
+    <use href="#petal" transform="rotate(90 32 32)" fill="url(#gold)"/>
+    <use href="#petal" transform="rotate(180 32 32)"/>
+    <use href="#petal" transform="rotate(270 32 32)"/>
+    <path d="M29 23h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/>
+  </g>
+</svg>

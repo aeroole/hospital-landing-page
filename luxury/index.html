@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โรงพยาบาลปิยะเวชช์ บ่อวิน | มุ่งเป็นหนึ่ง ในใจคุณ</title>
+<meta name="description" content="โรงพยาบาลปิยะเวชช์ บ่อวิน โรงพยาบาลทั่วไป 55 เตียง เปิดให้บริการ 24 ชั่วโมง สถานพยาบาลหลักประกันสังคม ศรีราชา ชลบุรี">
+<meta property="og:title" content="โรงพยาบาลปิยะเวชช์ บ่อวิน">
+<meta property="og:description" content="มุ่งเป็นหนึ่ง ในใจคุณ ดูแลสุขภาพของคนบ่อวินมาตั้งแต่ปี 2551">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme-switch.css">
+<style>
+  /* Palette of design 1: navy, orange, gold, cream. Orange and gold stay accents only. */
+  :root {
+    --deep: #12163f; --navy: #1c2260; --navy-2: #2b3180;
+    --ivory: #fff8ef; --paper: #fffdf9; --ink: #1d2140; --muted: #5a5f7c;
+    --orange: #e8730c; --orange-ink: #a94e08; --gold: #c9a24a; --gold-soft: #e6cf9a;
+    --line-dark: rgba(230, 207, 154, .28); --line-light: #e7d9c2;
+    --serif: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+    --sans: "IBM Plex Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+    --header-h: 84px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--switch-h) + var(--header-h)); }
+  body { margin: 0; font: 300 18px/1.9 var(--sans); color: var(--ink); background: var(--ivory); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.35; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+  section { position: relative; }
+  .dark { background: var(--deep); color: #f3efe6; }
+  .pad { padding: clamp(88px, 13vw, 180px) 0; }
+  .eyebrow { font: 500 14px/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--orange-ink); display: flex; align-items: center; gap: 14px; }
+  .eyebrow::before { content: ""; width: 44px; height: 1px; background: currentColor; }
+  .dark .eyebrow { color: var(--gold-soft); }
+  .title { font-size: clamp(2.1rem, 5vw, 4rem); margin-top: 22px; }
+  .lead { max-width: 56ch; margin-top: 22px; color: var(--muted); }
+  .dark .lead { color: #cfd1e6; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+  .sample { position: absolute; right: 12px; bottom: 12px; z-index: 2; font: 400 12px/1 var(--sans); letter-spacing: .08em; color: #fff; background: rgba(18, 22, 63, .62); padding: 6px 10px; border: 1px solid rgba(255, 255, 255, .28); }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 30px; font: 500 16px/1 var(--sans); letter-spacing: .04em; text-decoration: none; border: 1px solid var(--orange); cursor: pointer; transition: background .5s ease, color .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+  .btn-solid { background: var(--orange); color: var(--deep); }
+  .btn-solid:hover { background: #f58a2c; }
+  .btn-line { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); }
+  .btn-line:hover { background: rgba(255, 255, 255, .1); }
+  .ivory .btn-line, .btn-line.on-light { color: var(--navy); border-color: var(--navy); }
+  .ul { position: relative; text-decoration: none; padding-bottom: 4px; }
+  .ul::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .ul:hover::after, .ul:focus-visible::after { transform: scaleX(1); }
+
+  /* 1 intro */
+  .intro { position: fixed; inset: 0; z-index: 2000; background: var(--deep); display: grid; place-items: center; animation: introOut .5s ease 1s forwards; }
+  .intro div { background: var(--paper); padding: 18px 22px; opacity: 0; animation: introLogo .8s ease .1s forwards; }
+  .intro img { width: 190px; height: auto; }
+  @keyframes introLogo { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes introOut { to { opacity: 0; visibility: hidden; } }
+
+  /* header */
+  .site-header { position: fixed; top: var(--switch-h); left: 0; right: 0; z-index: 900; height: var(--header-h); display: flex; align-items: center; color: #fff; border-bottom: 1px solid transparent; transition: height .8s ease, background .8s ease, border-color .8s ease; }
+  .site-header.solid { --header-h: 66px; background: rgba(18, 22, 63, .96); border-bottom-color: var(--line-dark); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; font: 400 1.25rem/1.3 var(--serif); }
+  .brand img { width: 62px; height: auto; background: var(--paper); padding: 4px; transition: width .8s ease; }
+  .solid .brand img { width: 50px; }
+  .site-nav { display: flex; align-items: center; gap: 30px; font: 400 15px/1 var(--sans); letter-spacing: .04em; }
+  .site-nav .btn { min-height: 44px; padding: 0 22px; font-size: 15px; }
+  .site-nav .btn, .brand span { white-space: nowrap; }
+  @media (max-width: 980px) { .site-nav a.ul { display: none; } .brand span { font-size: 1.05rem; } }
+  @media (max-width: 520px) { .brand img { width: 48px; } .brand span { font-size: .98rem; } .site-nav .btn { padding: 0 12px; font-size: 14px; } .site-header .wrap { gap: 10px; } }
+
+  /* 2 hero */
+  .hero { min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--deep); }
+  .hero-media { position: absolute; inset: 0; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72); }
+  .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 22, 63, .78) 0%, rgba(18, 22, 63, .5) 45%, rgba(18, 22, 63, .92) 100%); }
+  .hero .wrap { position: relative; padding: 170px 0 clamp(96px, 10vw, 128px); }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); font-weight: 300; line-height: 1.22; margin: 26px 0 0; }
+  .hero .eyebrow { color: var(--gold-soft); }
+  .hero p { max-width: 48ch; margin-top: 26px; color: #e3e4f0; font-size: 1.1rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 42px; }
+  .line { display: block; overflow: hidden; }
+  .line > span { display: block; }
+
+  /* 3 numbers */
+  .numbers { border-top: 1px solid var(--line-dark); }
+  .numbers .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .num { padding: 56px 28px; border-left: 1px solid var(--line-dark); }
+  .num:first-child { border-left: 0; padding-left: 0; }
+  .num b { display: block; font: 400 clamp(2.6rem, 5vw, 4.4rem)/1.1 var(--serif); color: var(--gold-soft); }
+  .num span { display: block; margin-top: 12px; color: #cfd1e6; font-size: 1rem; }
+  @media (max-width: 860px) { .numbers .wrap { grid-template-columns: 1fr 1fr; } .num { padding: 36px 18px; } .num:nth-child(odd) { border-left: 0; padding-left: 0; } .num:nth-child(n+3) { border-top: 1px solid var(--line-dark); } }
+
+  /* 4 philosophy */
+  .philosophy { text-align: center; }
+  .philosophy .eyebrow { justify-content: center; }
+  .philosophy .eyebrow::before { display: none; }
+  .philosophy h2 { font-size: clamp(1.9rem, 4.8vw, 4rem); line-height: 1.6; margin-top: 34px; color: var(--navy); }
+  .philosophy em { font-style: normal; color: var(--orange-ink); }
+
+  /* 5 centres */
+  .centres-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 64px; }
+  .centre { position: relative; overflow: hidden; min-height: 460px; display: flex; align-items: flex-end; color: #fff; background: var(--navy); }
+  .centre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.7); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
+  .centre::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 22, 63, .15) 20%, rgba(18, 22, 63, .93) 100%); }
+  .centre:hover img, .centre:focus-within img { transform: scale(1.06); }
+  .centre div { position: relative; z-index: 1; padding: 34px; width: 100%; }
+  .centre small { font: 500 13px/1 var(--sans); letter-spacing: .2em; color: var(--gold-soft); }
+  .centre h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-top: 12px; }
+  .centre p { max-height: 0; opacity: 0; overflow: hidden; color: #e3e4f0; transition: max-height 1s ease, opacity 1s ease, margin 1s ease; }
+  .centre:hover p, .centre:focus-within p { max-height: 220px; opacity: 1; margin-top: 14px; }
+  .centre .sample { top: 12px; bottom: auto; }
+  @media (hover: none), (max-width: 860px) { .centres-grid { grid-template-columns: 1fr; } .centre { min-height: 380px; } .centre p { max-height: none; opacity: 1; margin-top: 14px; } }
+
+  /* 6 doctors */
+  .doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 64px; }
+  .doctor figure { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: #d9cdb8; }
+  .doctor img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.7); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
+  .doctor:hover img { transform: scale(1.05); }
+  .doctor h3 { font-size: 1.6rem; margin-top: 22px; color: var(--navy); }
+  .doctor p { color: var(--muted); }
+  .doctor a { display: inline-block; margin-top: 14px; font-weight: 500; color: var(--orange-ink); }
+  @media (max-width: 860px) { .doctors-grid { grid-template-columns: 1fr; max-width: 420px; } }
+
+  /* 7 technology */
+  .tech .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; min-height: 100svh; padding: 110px 0; }
+  .tech figure { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; }
+  .tech img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.6); }
+  .tech ol { list-style: none; margin: 44px 0 0; padding: 0; }
+  .tech li { display: grid; grid-template-columns: 56px 1fr; gap: 6px 18px; padding: 24px 0; border-top: 1px solid var(--line-dark); }
+  .tech li b { font: 400 1.9rem/1 var(--serif); color: var(--gold-soft); grid-row: span 2; }
+  .tech li strong { font: 500 1.15rem/1.5 var(--sans); }
+  .tech li span { color: #cfd1e6; }
+  @media (max-width: 900px) { .tech .wrap { grid-template-columns: 1fr; min-height: 0; } .tech figure { aspect-ratio: 16 / 10; } }
+
+  /* 8 gallery */
+  .gallery-track { display: flex; gap: 24px; margin-top: 64px; padding: 0 max(24px, (100vw - 1240px) / 2) 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+  .gallery-track figure { position: relative; flex: none; width: min(78vw, 640px); margin: 0; scroll-snap-align: start; }
+  .gallery-track .frame { position: relative; overflow: hidden; aspect-ratio: 3 / 2; }
+  .gallery-track img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
+  .gallery-track figure:hover img { transform: scale(1.05); }
+  .gallery-track figcaption { margin-top: 14px; font: 400 1.35rem/1.4 var(--serif); color: var(--navy); }
+
+  /* 9 journey */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 64px; border-top: 1px solid var(--line-dark); }
+  .step { padding: 40px 28px 0 0; }
+  .step b { font: 400 3rem/1 var(--serif); color: var(--gold-soft); }
+  .step h3 { font-size: 1.6rem; margin: 18px 0 10px; }
+  .step p { color: #cfd1e6; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+  /* 10 voices */
+  .voices { text-align: center; }
+  .voices blockquote { margin: 34px auto 0; max-width: 22ch; font: 400 clamp(1.9rem, 4.6vw, 3.6rem)/1.5 var(--serif); color: var(--navy); }
+  .voices cite { display: block; margin-top: 26px; font-style: normal; color: var(--muted); }
+  .ratings { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 56px; margin-top: 60px; padding-top: 44px; border-top: 1px solid var(--line-light); }
+  .ratings b { display: block; font: 400 2.6rem/1.1 var(--serif); color: var(--orange-ink); }
+  .ratings span { color: var(--muted); font-size: .98rem; }
+
+  /* 11 accreditation */
+  .marquee { overflow: hidden; border-block: 1px solid var(--line-light); padding: 30px 0; background: var(--paper); }
+  .marquee-track { display: flex; gap: 72px; width: max-content; animation: marquee 48s linear infinite; }
+  .marquee span { font: 400 1.5rem/1 var(--serif); color: var(--navy); white-space: nowrap; display: flex; align-items: center; gap: 72px; }
+  .marquee span::after { content: ""; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* 12 appointment */
+  .appoint .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 110px); align-items: start; }
+  form { display: grid; gap: 22px; }
+  label { display: grid; gap: 8px; font: 500 14px/1.4 var(--sans); letter-spacing: .1em; color: var(--gold-soft); }
+  input, select { width: 100%; min-height: 56px; padding: 0 16px; font: 400 17px/1.4 var(--sans); color: #fff; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .34); border-radius: 0; }
+  select option { color: var(--ink); }
+  input:focus, select:focus { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .form-note { color: #cfd1e6; font-size: .95rem; }
+  .alt-contact { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .placeholder-chip { display: inline-flex; align-items: center; min-height: 54px; padding: 0 22px; border: 1px dashed rgba(255, 255, 255, .5); color: #cfd1e6; font-size: .98rem; }
+  @media (max-width: 900px) { .appoint .wrap { grid-template-columns: 1fr; } }
+
+  /* 13 footer */
+  footer { background: #0c0f2e; color: #d7d9ea; padding: 80px 0 120px; font-size: 1rem; }
+  .foot { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 48px; }
+  footer h2 { font: 500 14px/1.4 var(--sans); letter-spacing: .2em; color: var(--gold-soft); margin-bottom: 18px; }
+  footer a { text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 5px; }
+  footer .tel { display: block; font: 400 2rem/1.5 var(--serif); color: #fff; text-decoration: none; }
+  footer iframe { width: 100%; height: 260px; border: 0; filter: grayscale(.35); }
+  .foot-note { margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line-dark); font-size: .92rem; color: #aeb2d2; }
+  @media (max-width: 900px) { .foot { grid-template-columns: 1fr; } }
+
+  /* floating appointment button */
+  .float-cta { position: fixed; right: 20px; bottom: 20px; z-index: 950; box-shadow: 0 10px 30px rgba(12, 15, 46, .35); transition: opacity .6s ease, visibility .6s ease; }
+  .float-cta.hide { opacity: 0; visibility: hidden; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro { display: none; }
+    .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+    * { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<!-- theme-switch --><div class="theme-switch" role="navigation" aria-label="เลือกแบบเว็บไซต์"><span>เลือกแบบเว็บไซต์</span><a href="../classic/index.html">แบบที่ 1<small>ออกแบบครั้งแรก</small></a><a href="../index.html">แบบที่ 2<small>ออกแบบใหม่</small></a><a href="../luxury/index.html" aria-current="true">แบบที่ 3<small>Luxury (ร่าง)</small></a><a href="../premium/index.html">แบบที่ 4<small>Premium โดย ChatGPT</small></a></div>
+
+<!-- 1 Intro -->
+<div class="intro" aria-hidden="true"><div><img src="../assets/photo/logo.png" width="640" height="403" alt=""></div></div>
+
+<header class="site-header" id="header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../assets/photo/logo.png" width="640" height="403" alt="ตราสัญลักษณ์โรงพยาบาลปิยะเวชช์ บ่อวิน"><span>ปิยะเวชช์ บ่อวิน</span></a>
+    <nav class="site-nav" aria-label="เมนูหลัก">
+      <a class="ul" href="#centres">ศูนย์การแพทย์</a>
+      <a class="ul" href="#doctors">ทีมแพทย์</a>
+      <a class="ul" href="#rooms">ห้องพัก</a>
+      <a class="ul" href="#contact">ติดต่อ</a>
+      <a class="btn btn-line" href="tel:038345111">โทร 038 345 111</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 2 Hero -->
+  <section class="hero">
+    <div class="hero-media">
+      <!-- ภาพตัวอย่างจาก Unsplash: แทนด้วยภาพล็อบบี้หรืออาคารจริงของโรงพยาบาล -->
+      <img src="https://images.unsplash.com/photo-1758193783649-13371d7fb8dd?auto=format&fit=crop&w=2000&q=70" width="2000" height="1333" alt="ภาพตัวอย่างโถงต้อนรับโทนอบอุ่น" fetchpriority="high">
+    </div>
+    <span class="sample">ภาพตัวอย่าง</span>
+    <div class="wrap">
+      <p class="eyebrow">โรงพยาบาลปิยะเวชช์ บ่อวิน</p>
+      <h1><span class="line"><span>การดูแล</span></span><span class="line"><span>ที่อยู่ในใจคุณ</span></span></h1>
+      <p>มุ่งเป็นหนึ่ง ในใจคุณ ดูแลสุขภาพของคนบ่อวินมาตั้งแต่ปี 2551 พร้อมให้บริการตลอด 24 ชั่วโมง</p>
+      <div class="cta">
+        <a class="btn btn-solid magnetic" href="#appointment">นัดหมายแพทย์</a>
+        <a class="btn btn-line magnetic" href="#centres">สำรวจโรงพยาบาล</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Trust numbers -->
+  <section class="numbers dark" aria-label="ตัวเลขของโรงพยาบาล">
+    <div class="wrap">
+      <div class="num"><b>พ.ศ. <span data-count="2551" style="display:inline;color:inherit;font-size:inherit">2551</span></b><span>เปิดให้บริการ 9 มกราคม</span></div>
+      <div class="num"><b data-count="55">55</b><span>เตียงผู้ป่วย โรงพยาบาลทั่วไปขนาดกลาง</span></div>
+      <div class="num"><b data-count="24">24</b><span>ชั่วโมง เปิดให้บริการทุกวัน</span></div>
+      <div class="num"><b>[ ]</b><span>แพทย์เฉพาะทาง · สถานพยาบาลหลักประกันสังคม</span></div>
+    </div>
+  </section>
+
+  <!-- 4 Philosophy -->
+  <section class="philosophy pad">
+    <div class="wrap">
+      <p class="eyebrow">ปรัชญาการดูแล</p>
+      <h2 class="reveal-lines">
+        <span class="line"><span>สุขภาพที่ดีเริ่มต้นก่อนความเจ็บป่วย</span></span>
+        <span class="line"><span>เราจึง<em>สร้างเสริม</em> ควบคู่กับการรักษา</span></span>
+        <span class="line"><span>ป้องกัน และฟื้นฟู อย่างเป็นธรรม</span></span>
+        <span class="line"><span>เพื่อเป็น<em>มิตรแท้ของชุมชน</em></span></span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- 5 Centres -->
+  <section class="pad" id="centres" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">ศูนย์การแพทย์</p>
+      <h2 class="title">การดูแลเฉพาะทาง ในที่เดียว</h2>
+      <div class="centres-grid">
+        <article class="centre reveal-img" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=70" width="1200" height="800" loading="lazy" alt="ภาพตัวอย่างห้องผ่าตัด">
+          <span class="sample">ภาพตัวอย่าง</span>
+          <div><small>01</small><h3>ศัลยกรรม</h3><p>ห้องผ่าตัดให้บริการด้าน General Surgery และ Laser โดยทีมศัลยแพทย์ของโรงพยาบาล</p></div>
+        </article>
+        <article class="centre reveal-img" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1773243086577-5a98bc868a2f?auto=format&fit=crop&w=1200&q=70" width="1200" height="800" loading="lazy" alt="ภาพตัวอย่างคุณแม่อุ้มทารกแรกเกิด">
+          <span class="sample">ภาพตัวอย่าง</span>
+          <div><small>02</small><h3>สูตินรีเวชและห้องคลอด</h3><p>ดูแลคุณแม่และทารกในแผนกห้องคลอด พร้อมบริการด้าน OB GYN</p></div>
+        </article>
+        <article class="centre reveal-img" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?auto=format&fit=crop&w=1200&q=70" width="1200" height="800" loading="lazy" alt="ภาพตัวอย่างการตรวจข้อเข่า">
+          <span class="sample">ภาพตัวอย่าง</span>
+          <div><small>03</small><h3>กระดูกและข้อ</h3><p>บริการด้าน Ortho ร่วมกับแผนกกายภาพบำบัด ที่ให้การรักษาและฟื้นฟูในกลุ่มผู้ป่วยต่าง ๆ</p></div>
+        </article>
+        <article class="centre reveal-img" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1758691462123-8a17ae95d203?auto=format&fit=crop&w=1200&q=70" width="1200" height="800" loading="lazy" alt="ภาพตัวอย่างแพทย์วัดความดันโลหิต">
+          <span class="sample">ภาพตัวอย่าง</span>
+          <div><small>04</small><h3>เวชกรรมป้องกันและตรวจสุขภาพ</h3><p>ตรวจสุขภาพก่อนเข้าทำงาน ตรวจสุขภาพพนักงาน ตรวจสมรรถภาพปอด ตา หู เอกซเรย์ปอด ฉีดวัคซีน และอบรมด้านสุขภาพ เช่น CPR</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Doctors -->
+  <section class="pad" id="doctors" style="background:var(--paper)">
+    <div class="wrap">
+      <p class="eyebrow">ทีมแพทย์</p>
+      <h2 class="title">แพทย์เฉพาะทาง ที่รับฟังคุณ</h2>
+      <p class="lead">มีแพทย์เฉพาะทางที่ได้รับวุฒิบัตรหรืออนุมัติจากแพทยสภา รับผิดชอบผู้ป่วยในแต่ละสาขา</p>
+      <div class="doctors-grid">
+        <article class="doctor">
+          <!-- แทนด้วยภาพแพทย์จริง -->
+          <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1757125736482-328a3cdd9743?auto=format&fit=crop&w=800&h=1000&q=70" width="800" height="1000" loading="lazy" alt="ภาพตัวอย่างแพทย์ ยังไม่ใช่แพทย์ของโรงพยาบาล"><span class="sample">ภาพตัวอย่าง</span></figure>
+          <h3>[ชื่อแพทย์]</h3><p>ศัลยกรรมทั่วไป · วุฒิบัตร [ ]</p><a class="ul" href="#appointment">นัดหมายแพทย์ท่านนี้</a>
+        </article>
+        <article class="doctor">
+          <!-- แทนด้วยภาพแพทย์จริง -->
+          <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1612944095914-33fd0a85fcfc?auto=format&fit=crop&w=800&h=1000&q=70" width="800" height="1000" loading="lazy" alt="ภาพตัวอย่างแพทย์ ยังไม่ใช่แพทย์ของโรงพยาบาล"><span class="sample">ภาพตัวอย่าง</span></figure>
+          <h3>[ชื่อแพทย์]</h3><p>สูตินรีเวช · วุฒิบัตร [ ]</p><a class="ul" href="#appointment">นัดหมายแพทย์ท่านนี้</a>
+        </article>
+        <article class="doctor">
+          <!-- แทนด้วยภาพแพทย์จริง -->
+          <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1645066928295-2506defde470?auto=format&fit=crop&w=800&h=1000&q=70" width="800" height="1000" loading="lazy" alt="ภาพตัวอย่างแพทย์ ยังไม่ใช่แพทย์ของโรงพยาบาล"><span class="sample">ภาพตัวอย่าง</span></figure>
+          <h3>[ชื่อแพทย์]</h3><p>ออร์โธปิดิกส์ · วุฒิบัตร [ ]</p><a class="ul" href="#appointment">นัดหมายแพทย์ท่านนี้</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Technology -->
+  <section class="tech dark" id="technology">
+    <div class="wrap">
+      <figure class="reveal-img">
+        <!-- ภาพตัวอย่างจาก Unsplash: แทนด้วยภาพเครื่องมือจริงของโรงพยาบาล -->
+        <img src="https://images.unsplash.com/photo-1666214280352-db292c05fd80?auto=format&fit=crop&w=1100&h=1375&q=70" width="1100" height="1375" loading="lazy" alt="ภาพตัวอย่างเครื่องมือรังสีการแพทย์">
+        <span class="sample">ภาพตัวอย่าง</span>
+      </figure>
+      <div>
+        <p class="eyebrow">เทคโนโลยีและความปลอดภัย</p>
+        <h2 class="title">ความพร้อม ที่ตรวจสอบทุกเวร</h2>
+        <ol>
+          <li class="tech-point"><b>01</b><strong>ไฟสัญญาณเตือนห้องรังสี</strong><span>ระบบ Pilot Lamp แสดงว่าเครื่องมือรังสีกำลังทำงาน</span></li>
+          <li class="tech-point"><b>02</b><strong>อุปกรณ์ช่วยชีวิตพร้อมใช้</strong><span>มีอุปกรณ์ช่วยชีวิต ยาที่จำเป็น เครื่องดูดเสมหะ และออกซิเจนพร้อมอุปกรณ์</span></li>
+          <li class="tech-point"><b>03</b><strong>รถช่วยชีวิตฉุกเฉินประจำหอผู้ป่วย</strong><span>ตรวจเช็คยาและอุปกรณ์ให้พร้อมใช้งานทุกเวร</span></li>
+          <li class="tech-point"><b>04</b><strong>คลังเลือดที่ตรวจทุกวัน</strong><span>ตรวจวันหมดอายุและลักษณะของเลือดทุกเช้า และทุกครั้งก่อนจ่ายเลือด</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Rooms -->
+  <section class="pad" id="rooms">
+    <div class="wrap">
+      <p class="eyebrow">ห้องพักและสิ่งอำนวยความสะดวก</p>
+      <h2 class="title">พื้นที่สงบ เพื่อการพักฟื้น</h2>
+      <p class="lead">ภาพในส่วนนี้เป็นภาพตัวอย่างเพื่อแสดงแนวทางการออกแบบ ให้แทนด้วยภาพห้องพักและพื้นที่จริงของโรงพยาบาล</p>
+    </div>
+    <div class="gallery-track" tabindex="0" aria-label="แกลเลอรีห้องพัก เลื่อนแนวนอนได้">
+      <figure><div class="frame"><img src="https://images.unsplash.com/photo-1710698936989-500f359c6482?auto=format&fit=crop&w=1280&q=70" width="1280" height="853" loading="lazy" alt="ภาพตัวอย่างห้องพักผู้ป่วยเดี่ยว"><span class="sample">ภาพตัวอย่าง</span></div><figcaption>ห้องพักผู้ป่วย</figcaption></figure>
+      <figure><div class="frame"><img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=1280&q=70" width="1280" height="853" loading="lazy" alt="ภาพตัวอย่างห้องพักพร้อมโซฟาสำหรับญาติ"><span class="sample">ภาพตัวอย่าง</span></div><figcaption>มุมพักสำหรับญาติ</figcaption></figure>
+      <figure><div class="frame"><img src="https://images.unsplash.com/photo-1758448511255-ac2a24a135d7?auto=format&fit=crop&w=1280&q=70" width="1280" height="853" loading="lazy" alt="ภาพตัวอย่างโถงพักคอย"><span class="sample">ภาพตัวอย่าง</span></div><figcaption>โถงพักคอย</figcaption></figure>
+      <figure><div class="frame"><img src="https://images.unsplash.com/photo-1776361984994-089a9df800f6?auto=format&fit=crop&w=1280&q=70" width="1280" height="853" loading="lazy" alt="ภาพตัวอย่างพื้นที่ต้อนรับ"><span class="sample">ภาพตัวอย่าง</span></div><figcaption>พื้นที่ต้อนรับ</figcaption></figure>
+      <figure><div class="frame"><img src="https://images.unsplash.com/photo-1602595688238-9fffe12d5af3?auto=format&fit=crop&w=1280&q=70" width="1280" height="853" loading="lazy" alt="ภาพตัวอย่างโถงอาคารรับแสงธรรมชาติ"><span class="sample">ภาพตัวอย่าง</span></div><figcaption>แสงธรรมชาติในอาคาร</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 9 Journey -->
+  <section class="pad dark">
+    <div class="wrap">
+      <p class="eyebrow">เส้นทางผู้รับบริการ</p>
+      <h2 class="title">สี่ขั้นตอน ที่เราเดินไปกับคุณ</h2>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>นัดหมาย</h3><p>โทรหรือส่งคำขอนัดหมาย เจ้าหน้าที่ติดต่อกลับเพื่อยืนยันวันและเวลา</p></div>
+        <div class="step"><b>02</b><h3>พบแพทย์</h3><p>แพทย์รับฟังอาการ ตรวจวินิจฉัย และอธิบายแนวทางการรักษา</p></div>
+        <div class="step"><b>03</b><h3>รักษาและดูแล</h3><p>ทีมแพทย์ พยาบาล และเภสัชกรดูแลตามมาตรฐานของโรงพยาบาล</p></div>
+        <div class="step"><b>04</b><h3>ติดตามผล</h3><p>นัดติดตามอาการ พร้อมคำแนะนำเพื่อฟื้นฟูและป้องกันการเจ็บป่วยซ้ำ</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Voices -->
+  <section class="voices pad">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center">เสียงจากผู้รับบริการ</p>
+      <!-- ใส่คำพูดจริงของผู้รับบริการที่ได้รับอนุญาตให้เผยแพร่ -->
+      <blockquote class="reveal-up">[ คำพูดของผู้รับบริการ ]</blockquote>
+      <cite>[ ชื่อผู้รับบริการ ]</cite>
+      <div class="ratings">
+        <div><b>4.7</b><span>คะแนน Google จาก 2,830 รีวิว<br>ข้อมูล ณ 25 ธ.ค. 2569</span></div>
+        <div><b>92%</b><span>แนะนำบน Facebook จาก 1,389 รีวิว<br>ข้อมูล ณ 25 ธ.ค. 2569</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Accreditation -->
+  <section class="marquee" aria-label="การรับรอง รางวัล และประกันที่รองรับ">
+    <div class="marquee-track">
+      <span>สถานพยาบาลหลักประกันสังคม</span><span>[ มาตรฐานที่ได้รับ ]</span><span>[ รางวัล ]</span><span>[ ประกันที่รองรับ ]</span>
+      <span aria-hidden="true">สถานพยาบาลหลักประกันสังคม</span><span aria-hidden="true">[ มาตรฐานที่ได้รับ ]</span><span aria-hidden="true">[ รางวัล ]</span><span aria-hidden="true">[ ประกันที่รองรับ ]</span>
+    </div>
+  </section>
+
+  <!-- 12 Appointment -->
+  <section class="appoint pad dark" id="appointment">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">นัดหมายแพทย์</p>
+        <h2 class="title">ให้เราดูแลคุณ</h2>
+        <p class="lead">กรอกข้อมูลสามช่อง เจ้าหน้าที่จะติดต่อกลับ หรือโทรหาเราได้ตลอด 24 ชั่วโมง</p>
+        <div class="alt-contact">
+          <a class="btn btn-line magnetic" href="tel:038345111">โทร 038 345 111</a>
+          <a class="btn btn-line magnetic" href="tel:038345333">โทร 038 345 333</a>
+          <span class="placeholder-chip">LINE: [ LINE ID ]</span>
+        </div>
+      </div>
+      <form id="appoint-form">
+        <label>ชื่อ-นามสกุล<input name="name" autocomplete="name" required></label>
+        <label>เบอร์โทรศัพท์<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label>ศูนย์ที่สนใจ
+          <select name="centre" required>
+            <option value="">เลือกศูนย์การแพทย์</option>
+            <option>ศัลยกรรม</option><option>สูตินรีเวชและห้องคลอด</option><option>กระดูกและข้อ</option><option>เวชกรรมป้องกันและตรวจสุขภาพ</option>
+          </select>
+        </label>
+        <button class="btn btn-solid magnetic" type="submit">ส่งคำขอนัดหมาย</button>
+        <p class="form-note">เมื่อกดส่ง ระบบจะเปิดโปรแกรมอีเมลของคุณ เพื่อส่งคำขอถึง piyavejj@gmail.com</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- 13 Footer -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>ฉุกเฉิน 24 ชั่วโมง</h2>
+        <a class="tel" href="tel:038345111">038 345 111</a>
+        <a class="tel" href="tel:038345333">038 345 333</a>
+        <p style="margin-top:14px">เปิดให้บริการทุกวัน ตลอด 24 ชั่วโมง</p>
+      </div>
+      <div>
+        <h2>ที่อยู่</h2>
+        <p>โรงพยาบาลปิยะเวชช์ บ่อวิน<br>28/8 หมู่ 8 ตำบลบ่อวิน อำเภอศรีราชา<br>จังหวัดชลบุรี 20230</p>
+        <p style="margin-top:14px"><a href="https://www.google.com/maps/dir/?api=1&destination=13.0628702,101.1026079">นำทางมาโรงพยาบาล</a><br><a href="mailto:piyavejj@gmail.com">piyavejj@gmail.com</a><br><a href="https://www.facebook.com/piyavejj.group">Facebook โรงพยาบาล</a></p>
+      </div>
+      <div>
+        <h2>แผนที่</h2>
+        <iframe title="แผนที่โรงพยาบาลปิยะเวชช์ บ่อวิน" src="https://www.google.com/maps?q=13.0628702,101.1026079&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <p class="foot-note">หน้านี้เป็นแบบร่างดีไซน์ ภาพที่มีป้าย "ภาพตัวอย่าง" มาจาก Unsplash ไม่ใช่ภาพสถานที่หรือบุคลากรจริงของโรงพยาบาล และข้อความในวงเล็บ [ ] คือข้อมูลที่รอโรงพยาบาลยืนยัน</p>
+  </div>
+</footer>
+
+<a class="btn btn-solid float-cta" href="#appointment">นัดหมายแพทย์</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var header = document.getElementById("header");
+  var onScroll = function () { header.classList.toggle("solid", window.scrollY > 60); };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("load", function () { requestAnimationFrame(onScroll); });
+
+  // The floating button steps aside where the appointment form and footer already offer the same action.
+  var floatCta = document.querySelector(".float-cta");
+  if ("IntersectionObserver" in window) {
+    var seen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.isIntersecting ? seen.add(en.target) : seen.delete(en.target); });
+      floatCta.classList.toggle("hide", seen.size > 0);
+    }, { threshold: 0.15 });
+    document.querySelectorAll("#appointment, #contact").forEach(function (el) { io.observe(el); });
+  }
+
+  // Appointment form: no server, so hand the request to the visitor's own mail app.
+  document.getElementById("appoint-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var body = "ชื่อ: " + f.name.value + "\nเบอร์โทร: " + f.phone.value + "\nศูนย์ที่สนใจ: " + f.centre.value;
+    window.location.href = "mailto:piyavejj@gmail.com?subject=" + encodeURIComponent("ขอนัดหมายแพทย์") + "&body=" + encodeURIComponent(body);
+  });
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;   // content stays fully visible without motion
+  gsap.registerPlugin(ScrollTrigger);
+  var mobile = window.matchMedia("(max-width: 900px)").matches;
+  var ease = "power3.out";
+
+  var lenis = null;
+  if (window.Lenis && !mobile) {
+    lenis = new Lenis({ duration: 1.15 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var target = document.querySelector(a.getAttribute("href"));
+      if (!target || !lenis) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -110 });
+    });
+  });
+
+  // hero: lines rise from under their mask once the intro has gone
+  gsap.from(".hero .line > span", { yPercent: 110, duration: 1.2, ease: ease, stagger: 0.14, delay: 1.2 });
+  gsap.from(".hero .eyebrow, .hero p, .hero .cta", { opacity: 0, y: 24, duration: 1, ease: ease, stagger: 0.12, delay: 1.5 });
+  gsap.fromTo(".hero-media img", { scale: 1.15 }, { scale: 1, duration: 2.4, ease: ease, delay: 0.9 });
+  if (!mobile) gsap.to(".hero-media img", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+  // philosophy: one line per scroll step
+  gsap.from(".reveal-lines .line > span", { yPercent: 110, duration: 1.1, ease: ease, stagger: 0.22, scrollTrigger: { trigger: ".reveal-lines", start: "top 78%" } });
+
+  // images: clip-path reveal with a slow settle from 1.15 to 1
+  gsap.utils.toArray(".reveal-img").forEach(function (el) {
+    var tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%" } });
+    tl.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.2, ease: ease });
+    var im = el.querySelector("img");
+    if (im) tl.fromTo(im, { scale: 1.15 }, { scale: 1, duration: 1.6, ease: ease, clearProps: "transform" }, 0);
+  });
+
+  // headings and text blocks
+  gsap.utils.toArray(".title, .lead, .step, .doctor h3, .doctor p, .reveal-up, .ratings > div, .num, form > *").forEach(function (el) {
+    gsap.from(el, { opacity: 0, y: 28, duration: 1, ease: ease, scrollTrigger: { trigger: el, start: "top 90%" } });
+  });
+
+  // numbers count up
+  gsap.utils.toArray("[data-count]").forEach(function (el) {
+    var end = +el.dataset.count, o = { v: end > 1000 ? end - 60 : 0 };
+    gsap.to(o, { v: end, duration: 1.2, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%" }, onUpdate: function () { el.textContent = Math.round(o.v); } });
+  });
+
+  // technology: pin the screen and reveal one point at a time (desktop only)
+  var points = gsap.utils.toArray(".tech-point");
+  if (!mobile) {
+    gsap.set(points, { opacity: 0.18 });
+    var tl = gsap.timeline({ scrollTrigger: { trigger: ".tech", start: "top top", end: "+=" + points.length * 420, pin: true, scrub: 0.6 } });
+    points.forEach(function (p) { tl.to(p, { opacity: 1, duration: 1, ease: "none" }); });
+  } else {
+    points.forEach(function (p) { gsap.from(p, { opacity: 0, y: 24, duration: 1, ease: ease, scrollTrigger: { trigger: p, start: "top 90%" } }); });
+  }
+
+  // magnetic buttons (pointer devices only)
+  if (window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".magnetic").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.8, ease: ease });
+      });
+      b.addEventListener("pointerleave", function () { gsap.to(b, { x: 0, y: 0, duration: 1, ease: ease }); });
+    });
+  }
+})();
+</script>
+</body>
+</html>
