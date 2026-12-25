@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สถิติการให้บริการ | โรงพยาบาลปิยะเวชช์ บ่อวิน</title>
+  <meta name="description" content="สถิติผู้ป่วยรับใหม่และจำหน่าย มกราคมถึงมิถุนายน">
+  <meta name="theme-color" content="#1c2260">
+  <link rel="icon" type="image/png" href="assets/photo/logo.png">
+  <link rel="stylesheet" href="assets/theme-switch.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+  <!-- theme-switch -->
+  <div class="theme-switch" role="navigation" aria-label="เลือกแบบเว็บไซต์">
+    <div class="switch-inner">
+      <span class="hours">เปิดให้บริการตลอด 24 ชั่วโมง</span>
+      <a href="../classic/statistics.html" data-version="1" aria-label="แบบที่ 1 ออกแบบครั้งแรก">แบบที่ 1<small>ออกแบบครั้งแรก</small></a>
+      <a href="../statistics.html" data-version="2" aria-label="แบบที่ 2 ออกแบบใหม่">แบบที่ 2<small>ออกแบบใหม่</small></a>
+      <a href="../luxury/index.html" data-version="3" aria-label="แบบที่ 3 Luxury (ร่าง)">แบบที่ 3<small>Luxury (ร่าง)</small></a>
+      <a href="../luxury/real.html" data-version="3.1" aria-label="แบบที่ 3.1 ภาพจริง">แบบที่ 3.1<small>ภาพจริง</small></a>
+      <a href="../premium/statistics.html" data-version="4" aria-label="แบบที่ 4 Premium โดย ChatGPT">แบบที่ 4<small>Premium โดย ChatGPT</small></a>
+      <a href="statistics.html" aria-current="true" data-version="4.1" aria-label="แบบที่ 4.1 ส้ม ภาพจริง">แบบที่ 4.1<small>ส้ม ภาพจริง</small></a>
+    </div>
+  </div>
+  <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <img src="assets/photo/logo.png" alt="" width="640" height="403">
+        <span><span class="brand-prefix">โรงพยาบาล</span>ปิยะเวชช์ บ่อวิน<small lang="en">PIYAVEJJ BOWIN HOSPITAL</small></span>
+      </a>
+      <nav id="primary" aria-label="เมนูหลัก">
+        <a href="index.html">หน้าแรก</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <div class="submenu">
+          <a href="services.html">บริการทางการแพทย์</a>
+          <button aria-label="เมนูบริการ" aria-expanded="false" aria-controls="services-menu"><svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+          <div class="drop" id="services-menu" hidden>
+            <a href="services.html#checkup">ตรวจสุขภาพ</a>
+            <a href="services.html#maternity">แผนกห้องคลอด</a>
+            <a href="services.html#surgery">ศัลยกรรมและห้องผ่าตัด</a>
+            <a href="services.html#social">สิทธิประกันสังคม</a>
+          </div>
+        </div>
+        <a href="standards.html">มาตรฐานบริการ</a>
+        <a href="contact.html">ติดต่อเรา</a>
+      </nav>
+      <div class="tools">
+        <button class="search-toggle" aria-label="ค้นหาในเว็บไซต์" aria-haspopup="dialog"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24"><path d="M18.5 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16.3 16.3 22 22"/></svg></button>
+        <a class="btn call" href="tel:038345111" aria-label="โทร 038 345 111"><svg aria-hidden="true" class="icon i-phone" viewBox="0 0 24 24"><path d="M7.3 3.2a1.5 1.5 0 0 0-1.9-.8L3 3.6c-1.8.9.2 7.7 5.3 12.5s11 6.3 12.1 4.9l1.2-2.6a1.6 1.6 0 0 0-.8-2l-4.1-1.9c-.8-.4-1.4 0-2 .7l-1.2 1.3a17 17 0 0 1-6-6.1L9 9.1c.5-.5.7-1.2.3-2Z"/></svg><span>038 345 111</span></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary" aria-label="เมนูหลัก"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="page-top" id="stats">
+      <div class="wrap">
+        <p class="kicker" lang="en">Hospital statistics</p>
+        <h1>สถิติการให้บริการ</h1>
+        <p>ข้อมูลเดือนมกราคมถึงมิถุนายน จากเอกสารนำเสนอมาตรฐานสถานพยาบาล ปี 2568</p>
+      </div>
+    </div>
+    <section class="wrap block" aria-label="รายงานข้อมูลผู้ป่วย">
+      <div class="stats-grid">
+        <div class="panel">
+          <h2>จำนวนผู้ป่วยรับใหม่และจำหน่าย</h2>
+          <p class="sub">หน่วยเป็นรายต่อเดือน</p>
+          <div class="legend">
+            <span><i style="background:var(--series-a)"></i>รับใหม่ (Admit ทั้งหมด)</span>
+            <span><i style="background:var(--series-b)"></i>จำหน่าย (D/C)</span>
+          </div>
+          <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="ตารางสถิติ เลื่อนแนวนอนเพื่อดูข้อมูลทั้งหมด">
+            <table>
+              <thead><tr><th scope="col">เดือน</th><th scope="col">รับใหม่</th><th scope="col">จำหน่าย</th></tr></thead>
+              <tbody id="admit-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="panel">
+            <h2>ผู้ป่วยรับใหม่และจำหน่ายแต่ละคลินิกบริการ</h2>
+            <p class="sub">หน่วยเป็นรายต่อเดือน</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="ตารางสถิติ เลื่อนแนวนอนเพื่อดูข้อมูลทั้งหมด">
+              <table>
+                <thead><tr><th scope="col">เดือน</th><th scope="col">MED</th><th scope="col">SUR</th><th scope="col">ORTHO</th><th scope="col">GYN</th><th scope="col">PED</th></tr></thead>
+                <tbody>
+                  <tr><td>มกราคม</td><td>253</td><td>149</td><td>6</td><td>0</td><td>4</td></tr>
+                  <tr><td>กุมภาพันธ์</td><td>261</td><td>84</td><td>4</td><td>1</td><td>10</td></tr>
+                  <tr><td>มีนาคม</td><td>254</td><td>177</td><td>12</td><td>1</td><td>18</td></tr>
+                  <tr><td>เมษายน</td><td>293</td><td>231</td><td>8</td><td>4</td><td>17</td></tr>
+                  <tr><td>พฤษภาคม</td><td>312</td><td>234</td><td>3</td><td>0</td><td>3</td></tr>
+                  <tr><td>มิถุนายน</td><td>366</td><td>183</td><td>0</td><td>2</td><td>10</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>กลุ่มโรคที่พบมาก 5 อันดับ</h2>
+            <p class="sub">เรียงตามจำนวนผู้ป่วยตามการวินิจฉัยโรค (รหัส ICD-10)</p>
+            <ol class="rank">
+              <li><code>J069</code><span>โรคติดเชื้อทางเดินหายใจส่วนบนเฉียบพลัน</span></li>
+              <li><code>Z000</code><span>การตรวจสุขภาพทั่วไป</span></li>
+              <li><code>A09</code><span>โรคอุจจาระร่วงและกระเพาะอาหารและลำไส้อักเสบ</span></li>
+              <li><code>I10</code><span>โรคความดันโลหิตสูง</span></li>
+              <li><code>R42–R51</code><span>กลุ่มอาการเวียนศีรษะและปวดศีรษะ</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="wrap">
+        <div>
+          <p class="kicker" lang="en">Get in touch</p>
+          <h2>พร้อมดูแลคุณตลอด 24 ชั่วโมง</h2>
+        </div>
+        <div class="actions">
+          <a class="btn" href="contact.html" data-appointment><svg aria-hidden="true" class="icon i-calendar" viewBox="0 0 24 24"><path d="M3 8.5h18m-14-6v4m10-4v4M5.5 4.5h13A2.5 2.5 0 0 1 21 7v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2.5 2.5 0 0 1 2.5-2.5ZM8.5 14.5l2.5 2.4 4.6-4.7"/></svg>นัดหมายแพทย์</a>
+          <a class="btn outline" href="contact.html#map"><svg aria-hidden="true" class="icon i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>แผนที่และการเดินทาง</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/chart.js"></script>
+  <footer>
+    <div class="wrap">
+      <div class="foot-columns">
+        <div>
+          <a class="brand" href="index.html">
+            <img src="assets/photo/logo.png" alt="" width="640" height="403">
+            <span><span class="brand-prefix">โรงพยาบาล</span>ปิยะเวชช์ บ่อวิน<small lang="en">PIYAVEJJ BOWIN HOSPITAL</small></span>
+          </a>
+          <p>28/8 หมู่ 8 ตำบลบ่อวิน อำเภอศรีราชา<br>จังหวัดชลบุรี 20230</p>
+          <a class="footer-map" href="contact.html#map">แผนที่และการเดินทาง <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div>
+          <h2>ข้อมูลโรงพยาบาล</h2>
+          <a href="about.html">เกี่ยวกับเรา</a>
+          <a href="standards.html">มาตรฐานบริการ</a>
+          <a href="statistics.html">สถิติการให้บริการ</a>
+        </div>
+        <div>
+          <h2>สำหรับผู้รับบริการ</h2>
+          <a href="services.html">บริการทางการแพทย์</a>
+          <a href="services.html#social">สิทธิประกันสังคม</a>
+          <a href="contact.html" data-appointment>นัดหมายแพทย์</a>
+        </div>
+        <div>
+          <h2>ติดต่อเรา</h2>
+          <a href="tel:038345111">038 345 111</a>
+          <a href="tel:038345333">038 345 333</a>
+          <a href="mailto:piyavejj@gmail.com">piyavejj@gmail.com</a>
+          <a href="https://www.facebook.com/piyavejj.group">Facebook <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© Piyavejj Bowin Hospital</span>
+        <a class="circle" href="#top" aria-label="กลับด้านบน"><svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* Photograph controls */
+.campus-photo, .unit-photo { position: relative }
+.photo-open {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--navy);
+  border: 1px solid #ffffffbc;
+  background: #fffffff0;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 5px 20px #24204526;
+  border-radius: 999px;
+  transition: color .25s, background .25s;
+}
+.hero .photo-open {
+  right: max(6.5%, (100% - 1336px) / 2);
+  bottom: clamp(98px,7.8vw,138px);
+  animation: enter .85s .35s var(--ease) backwards;
+}
+.photo-open:hover { background: var(--navy); color: white }
+.photo-open .icon { width: 19px; height: 19px }
+.gallery button { display: block; width: 100%; border-radius: 16px; cursor: zoom-in; overflow: hidden }
+.gallery button img { margin: 0; transition: transform .6s var(--ease) }
+.gallery button:hover img { transform: scale(1.04) }
+.gallery figcaption { display: flex; align-items: center; gap: 8px; margin-top: 8px }
+.gallery figcaption .icon { width: 16px; height: 16px; color: var(--accent) }
+.unit:nth-child(even) .unit-photo { order: 1 }
+.service-photo .surgery, .unit-photo img[src$='.jpg'] { filter: brightness(1.13) saturate(.88) contrast(1.04) }
+.gallery img[src$='.jpg'] { filter: brightness(1.06) contrast(1.05) }
+.tests { padding: clamp(22px,3vw,46px); background: var(--peach); border-radius: var(--radius) }
+.tests .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 15px }
+.tests .chips li { display: flex; align-items: baseline; color: var(--text); padding: 0; gap: 10px }
+.tests .chips li::before { display: inline-block; content: ""; width: 12px; height: 6px; border: solid var(--orange); border-width: 0 0 2px 2px; transform: translateY(-4px) rotate(-45deg); flex: none }
+
+/* One gallery for original and retouched photographs. */
+.photo-dialog { width: min(1040px,94vw); max-height: 94dvh; background: #fffaf4 }
+.photo-content { padding: 20px clamp(16px,2.5vw,32px) }
+.photo-header, .photo-tools { display: flex; align-items: center; gap: 12px }
+.photo-header { justify-content: space-between; margin-bottom: 16px }
+.photo-header h2 { margin: 0; font-size: clamp(21px,2vw,28px) }
+.photo-stage {
+  display: grid;
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
+  height: min(61dvh,660px);
+  background: #f5ede4;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.photo-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain }
+.photo-stage .source { object-fit: scale-down }
+.photo-tools { margin-top: 18px }
+.photo-count { white-space: nowrap; font-size: 15px; font-variant-numeric: tabular-nums }
+.photo-toggle {
+  white-space: nowrap;
+  min-height: 44px;
+  border-radius: 24px;
+  padding: 8px 18px;
+  color: white;
+  background: var(--accent);
+  font-size: 16px;
+  margin-left: auto;
+}
+.photo-toggle:hover { background: var(--navy) }
+.photo-credit { margin-top: 10px; font-size: 17px; text-align: center }
+@media (max-width: 1150px) {
+  .hero .photo-open { bottom: 90px; right: 5% }
+  .tests .chips { grid-template-columns: 1fr; gap: 7px }
+}
+@media (max-width: 700px) {
+  .unit:nth-child(even) .unit-photo { order: 0 }
+  .hero .photo-open {
+    top: calc(var(--visual) - 84px);
+    bottom: auto;
+    right: 5.5%;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+  .photo-stage { height: min(47dvh,85vw) }
+  .photo-tools { gap: 7px }
+  .photo-toggle { font-size: 15px; padding: 7px 12px }
+  .gallery figcaption { font-size: 16px }
+  .gallery figcaption .icon { display: none }
+}
+@media (max-width: 355px) {
+  .photo-content { padding-inline: 12px }
+  .photo-tools { gap: 5px }
+  .photo-toggle { font-size: 14px; padding-inline: 9px }
+  .photo-count { font-size: 14px }
+}
+@media (max-height: 520px) {
+  .photo-stage { height: max(145px,100dvh - 205px) }
+}

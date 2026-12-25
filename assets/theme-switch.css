@@ -18,11 +18,19 @@ html { scroll-padding-top: calc(var(--switch-h) + 24px); }
 .theme-switch a small { font-size: 13px; font-weight: 400; color: #aeb9c2; margin-left: 8px; }
 /* the first design has a sticky header: keep it below the bar */
 .theme-classic header { top: var(--switch-h); }
-@media (max-width: 560px) {
-  .theme-switch { justify-content: stretch; padding: 0; gap: 0; }
-  .theme-switch span { display: none; }
-  .theme-switch a { flex: 1; padding: 0 6px; font-size: 14px; }
-  .theme-switch a small { display: none; }
+@media (max-width: 1280px) {
+  .theme-switch > span { display: none }
+  .theme-switch a { padding-inline: 10px }
 }
-/* five tabs: drop the helper text earlier so every tab stays on one row */
-@media (max-width: 900px) { .theme-switch span { display: none; } .theme-switch a small { display: none; } }
+@media (max-width: 1100px) {
+  .theme-switch .hours, .theme-switch > span, .theme-switch a small { display: none }
+  .theme-switch .switch-inner { width: 100%; justify-content: center }
+}
+@media (max-width: 760px) {
+  .theme-switch { padding-inline: 0; gap: 0 }
+  .theme-switch a { flex: 1; min-width: 44px; padding-inline: 2px; gap: 0 }
+}
+@media (max-width: 524px) {
+  .theme-switch a[data-version] { font-size: 0 }
+  .theme-switch a[data-version]::before { content: attr(data-version); font-size: 16px }
+}

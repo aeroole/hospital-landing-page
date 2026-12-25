@@ -63,21 +63,22 @@ body { padding-top: var(--switch-h) }
 @media (max-width: 1280px) {
   .switch-inner { width: 93% }
 }
-@media (max-width: 640px) {
-  .theme-switch .switch-inner { width: 100% }
+@media (max-width: 1440px) {
   .theme-switch .hours { display: none }
-  .theme-switch a { flex: 1; padding-inline: 4px; gap: 7px }
+  .theme-switch .switch-inner { width: 100%; justify-content: center }
+  .theme-switch a { padding-inline: 12px }
+  .theme-switch small { font-size: 14px }
 }
-@media (prefers-reduced-motion: reduce) {
-  .theme-switch a { transition: none }
+@media (prefers-reduced-motion: reduce) { .theme-switch a { transition: none } }
+@media (max-width: 1100px) {
+  .theme-switch .hours, .theme-switch > span, .theme-switch a small { display: none }
+  .theme-switch .switch-inner { width: 100%; justify-content: center }
 }
-
-/* Four designs now share this bar: keep every tab reachable on narrow screens. */
-@media (max-width: 1100px) { .theme-switch .hours { display: none } .switch-inner { justify-content: center } }
 @media (max-width: 760px) {
-  .switch-inner { width: 100% }
-  .theme-switch a { flex: 1; padding-inline: 4px }
-  .theme-switch a small { display: none }
+  .theme-switch { padding-inline: 0; gap: 0 }
+  .theme-switch a { flex: 1; min-width: 44px; padding-inline: 2px; gap: 0 }
 }
-@media (max-width: 1280px) { .theme-switch .hours { display: none } .switch-inner { justify-content: center } }
-@media (max-width: 900px) { .theme-switch a small { display: none } }
+@media (max-width: 524px) {
+  .theme-switch a[data-version] { font-size: 0 }
+  .theme-switch a[data-version]::before { content: attr(data-version); font-size: 16px }
+}
