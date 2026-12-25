@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สถิติการให้บริการ | โรงพยาบาลปิยะเวชช์ บ่อวิน</title>
+<meta name="description" content="สถิติผู้ป่วยรับใหม่และจำหน่าย มกราคมถึงมิถุนายน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="../assets/theme-switch.css">
+</head>
+<body class="theme-classic">
+<!-- theme-switch --><div class="theme-switch" role="navigation" aria-label="เลือกแบบเว็บไซต์"><span>เลือกแบบเว็บไซต์</span><a href="statistics.html" aria-current="true">แบบที่ 1<small>ออกแบบครั้งแรก</small></a><a href="../statistics.html">แบบที่ 2<small>ออกแบบใหม่</small></a></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="cross" aria-hidden="true"></span>โรงพยาบาลปิยะเวชช์ บ่อวิน</a>
+    <nav aria-label="เมนูหลัก">
+      <a href="index.html">หน้าแรก</a>
+      <a href="about.html">เกี่ยวกับเรา</a>
+      <a href="standards.html">มาตรฐานบริการ</a>
+      <a href="services.html">หน่วยบริการ</a>
+      <a href="statistics.html" aria-current="page">สถิติ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="stats">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">สถิติการให้บริการ</p>
+        <h2>ผู้ป่วยในช่วงมกราคม–มิถุนายน</h2>
+        <p>ข้อมูลจากการนำเสนอมาตรฐานสถานพยาบาล ปี 2568</p>
+      </div>
+      <div class="stats-grid">
+        <div class="panel" style="background:var(--paper)">
+          <h3>จำนวนผู้ป่วยรับใหม่และจำหน่าย</h3>
+          <p class="sub">หน่วย: ราย ต่อเดือน</p>
+          <div class="legend">
+            <span><i style="background:var(--series-a)"></i>รับใหม่ (Admit ทั้งหมด)</span>
+            <span><i style="background:var(--series-b)"></i>จำหน่าย (D/C)</span>
+          </div>
+          <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>เดือน</th><th>รับใหม่</th><th>จำหน่าย</th></tr></thead>
+              <tbody id="admit-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="panel" style="background:var(--paper)">
+            <h3>ผู้ป่วยรับใหม่และจำหน่ายแต่ละคลินิกบริการ</h3>
+            <p class="sub">หน่วย: ราย ต่อเดือน</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>เดือน</th><th>MED</th><th>SUR</th><th>ORTHO</th><th>GYN</th><th>PED</th></tr></thead>
+                <tbody>
+                  <tr><td>มกราคม</td><td>253</td><td>149</td><td>6</td><td>0</td><td>4</td></tr>
+                  <tr><td>กุมภาพันธ์</td><td>261</td><td>84</td><td>4</td><td>1</td><td>10</td></tr>
+                  <tr><td>มีนาคม</td><td>254</td><td>177</td><td>12</td><td>1</td><td>18</td></tr>
+                  <tr><td>เมษายน</td><td>293</td><td>231</td><td>8</td><td>4</td><td>17</td></tr>
+                  <tr><td>พฤษภาคม</td><td>312</td><td>234</td><td>3</td><td>0</td><td>3</td></tr>
+                  <tr><td>มิถุนายน</td><td>366</td><td>183</td><td>0</td><td>2</td><td>10</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel" style="background:var(--paper)">
+            <h3>กลุ่มโรคที่พบมาก 5 อันดับ</h3>
+            <p class="sub">เรียงตามจำนวนผู้ป่วยตามการวินิจฉัยโรค (รหัส ICD-10)</p>
+            <ol class="rank">
+              <li><code>J069</code><span>โรคติดเชื้อทางเดินหายใจส่วนบนเฉียบพลัน</span></li>
+              <li><code>Z000</code><span>การตรวจสุขภาพทั่วไป</span></li>
+              <li><code>A09</code><span>โรคอุจจาระร่วงและกระเพาะอาหารและลำไส้อักเสบ</span></li>
+              <li><code>I10</code><span>โรคความดันโลหิตสูง</span></li>
+              <li><code>R42–R51</code><span>กลุ่มอาการเวียนศีรษะและปวดศีรษะ</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><span class="cross" aria-hidden="true"></span>โรงพยาบาลปิยะเวชช์ บ่อวิน</span>
+    <small>สร้างเสริมสุขภาพ ควบคู่กับการรักษา ป้องกัน และฟื้นฟู</small>
+    <small class="note">ภาพในเว็บไซต์นี้เป็นภาพประกอบที่สร้างขึ้น ไม่ใช่ภาพถ่ายสถานที่หรือบุคลากรจริงของโรงพยาบาล</small>
+  </div>
+</footer>
+<script src="assets/chart.js"></script>
+</body>
+</html>

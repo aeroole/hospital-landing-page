@@ -1,0 +1,26 @@
+/* Fixed bar for switching between the two site designs. Shared by both. */
+:root { --switch-h: 48px; }
+body { padding-top: var(--switch-h); }
+html { scroll-padding-top: calc(var(--switch-h) + 24px); }
+.theme-switch {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: var(--switch-h);
+  display: flex; align-items: stretch; justify-content: center; gap: 4px; padding: 0 12px;
+  background: #101820; border-bottom: 1px solid #2c3944;
+  font: 500 15px/1.2 "Prompt", "Leelawadee UI", Tahoma, sans-serif;
+}
+.theme-switch span { display: flex; align-items: center; color: #aeb9c2; margin-right: 10px; white-space: nowrap; }
+.theme-switch a {
+  display: flex; align-items: center; justify-content: center; min-width: 44px; padding: 0 16px;
+  color: #dbe3ea; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent;
+}
+.theme-switch a:hover, .theme-switch a:focus-visible { color: #fff; background: #1c2832; }
+.theme-switch a[aria-current="true"] { color: #fff; background: #1c2832; border-bottom-color: #f0a03c; font-weight: 600; }
+.theme-switch a small { font-size: 13px; font-weight: 400; color: #aeb9c2; margin-left: 8px; }
+/* the first design has a sticky header: keep it below the bar */
+.theme-classic header { top: var(--switch-h); }
+@media (max-width: 560px) {
+  .theme-switch { justify-content: stretch; padding: 0; gap: 0; }
+  .theme-switch span { display: none; }
+  .theme-switch a { flex: 1; padding: 0 6px; font-size: 14px; }
+  .theme-switch a small { display: none; }
+}
