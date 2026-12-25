@@ -12,25 +12,16 @@
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="cross" aria-hidden="true"></span>โรงพยาบาลปิยะเวชช์ บ่อวิน</a>
-    <nav aria-label="เมนูหลัก">
-      <a href="index.html">หน้าแรก</a>
-      <a href="about.html">เกี่ยวกับเรา</a>
-      <a href="standards.html">มาตรฐานบริการ</a>
-      <a href="services.html">หน่วยบริการ</a>
-      <a href="statistics.html" aria-current="page">สถิติ</a>
-    </nav>
-  </div>
-</header>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+<div class="topbar"><div class="wrap"><span>เปิดให้บริการ 24 ชั่วโมง</span><a href="tel:038345111">โทร 038 345 111</a></div></div>
+<header><div class="wrap header-main"><a class="brand" href="index.html"><img src="assets/photo/logo.png" width="640" height="403" alt="ตราสัญลักษณ์โรงพยาบาลปิยะเวชช์ บ่อวิน"><span>โรงพยาบาลปิยะเวชช์ บ่อวิน<small>มุ่งเป็นหนึ่ง ในใจคุณ</small></span></a><a class="btn header-contact" href="contact.html">ติดต่อและการเดินทาง ↗</a></div><nav class="wrap" aria-label="เมนูหลัก"><a href="index.html">หน้าแรก</a><a href="about.html">เกี่ยวกับเรา</a><a href="standards.html">มาตรฐานบริการ</a><a href="services.html">หน่วยบริการ</a><a href="statistics.html" aria-current="page">สถิติ</a><a href="contact.html">ติดต่อ / แผนที่</a></nav></header>
 
-<main>
+<main id="main">
   <section id="stats">
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">สถิติการให้บริการ</p>
-        <h2>ผู้ป่วยในช่วงมกราคม–มิถุนายน</h2>
+        <h1>ผู้ป่วยในช่วงมกราคม–มิถุนายน</h1>
         <p>ข้อมูลจากการนำเสนอมาตรฐานสถานพยาบาล ปี 2568</p>
       </div>
       <div class="stats-grid">
@@ -42,9 +33,9 @@
             <span><i style="background:var(--series-b)"></i>จำหน่าย (D/C)</span>
           </div>
           <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="ตารางสถิติ เลื่อนแนวนอนเพื่อดูข้อมูลทั้งหมด">
             <table>
-              <thead><tr><th>เดือน</th><th>รับใหม่</th><th>จำหน่าย</th></tr></thead>
+              <thead><tr><th scope="col">เดือน</th><th scope="col">รับใหม่</th><th scope="col">จำหน่าย</th></tr></thead>
               <tbody id="admit-rows"></tbody>
             </table>
           </div>
@@ -53,9 +44,9 @@
           <div class="panel" style="background:var(--paper)">
             <h3>ผู้ป่วยรับใหม่และจำหน่ายแต่ละคลินิกบริการ</h3>
             <p class="sub">หน่วย: ราย ต่อเดือน</p>
-            <div class="table-scroll">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="ตารางสถิติ เลื่อนแนวนอนเพื่อดูข้อมูลทั้งหมด">
               <table>
-                <thead><tr><th>เดือน</th><th>MED</th><th>SUR</th><th>ORTHO</th><th>GYN</th><th>PED</th></tr></thead>
+                <thead><tr><th scope="col">เดือน</th><th scope="col">MED</th><th scope="col">SUR</th><th scope="col">ORTHO</th><th scope="col">GYN</th><th scope="col">PED</th></tr></thead>
                 <tbody>
                   <tr><td>มกราคม</td><td>253</td><td>149</td><td>6</td><td>0</td><td>4</td></tr>
                   <tr><td>กุมภาพันธ์</td><td>261</td><td>84</td><td>4</td><td>1</td><td>10</td></tr>
@@ -84,13 +75,7 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span class="brand"><span class="cross" aria-hidden="true"></span>โรงพยาบาลปิยะเวชช์ บ่อวิน</span>
-    <small>สร้างเสริมสุขภาพ ควบคู่กับการรักษา ป้องกัน และฟื้นฟู</small>
-    <small class="note">ภาพในเว็บไซต์นี้เป็นภาพประกอบที่สร้างขึ้น ไม่ใช่ภาพถ่ายสถานที่หรือบุคลากรจริงของโรงพยาบาล</small>
-  </div>
-</footer>
+<footer><div class="wrap footer-grid"><div><a class="brand" href="index.html"><img src="assets/photo/logo.png" width="640" height="403" alt="ตราสัญลักษณ์โรงพยาบาลปิยะเวชช์ บ่อวิน"><span>โรงพยาบาลปิยะเวชช์ บ่อวิน</span></a><p>สร้างเสริมสุขภาพ ควบคู่กับการรักษา ป้องกัน และฟื้นฟู</p><p class="footer-status">เปิดให้บริการ 24 ชั่วโมง</p></div><div><h2>ติดต่อโรงพยาบาล</h2><a href="tel:038345111">โทร 038 345 111</a><a href="tel:038345333">โทร 038 345 333</a><a href="mailto:piyavejj@gmail.com">piyavejj@gmail.com</a></div><div><h2>แวะมาหาเรา</h2><p>28/8 หมู่ 8 ตำบลบ่อวิน อำเภอศรีราชา จังหวัดชลบุรี 20230</p><a href="contact.html">แผนที่และการเดินทาง →</a><a href="https://www.facebook.com/piyavejj.group">เฟซบุ๊กโรงพยาบาล ↗</a></div></div><div class="wrap footer-bottom">สถานพยาบาลหลักประกันสังคม</div></footer>
 <script src="assets/chart.js"></script>
 </body>
 </html>

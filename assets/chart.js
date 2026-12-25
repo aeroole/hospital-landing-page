@@ -45,6 +45,9 @@
       tip.style.top = (y(d.admit) / H * 100) + "%";
       tip.style.marginTop = "-8px";
       tip.classList.add("on");
+      var half = tip.offsetWidth / 2;
+      var center = cx / W * chart.clientWidth;
+      tip.style.left = Math.max(half, Math.min(chart.clientWidth - half, center)) + "px";
     };
     var hide = function () { tip.classList.remove("on"); };
     hit.addEventListener("mouseenter", show);
