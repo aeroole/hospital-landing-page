@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โรงพยาบาลปิยะเวชช์ บ่อวิน</title>
+<meta name="description" content="โรงพยาบาลปิยะเวชช์ บ่อวิน โรงพยาบาลทั่วไปขนาด 55 เตียง ผู้นำด้านการสร้างเสริมสุขภาพควบคู่กับการดูแลสุขภาพของประชาชนในชุมชน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1c2260;
+    --navy-soft: #3a4080;
+    --orange: #e8730c;
+    --orange-deep: #c9560a;
+    --gold: #c9a24a;
+    --cream: #fff8ef;
+    --paper: #ffffff;
+    --ink: #23263a;
+    --muted: #5d6178;
+    --line: #ecdcc6;
+    --series-a: #3f51b5;
+    --series-b: #e8730c;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Sarabun", "Leelawadee UI", Tahoma, sans-serif;
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  h1, h2, h3, .brand, .btn, .tile b, nav a {
+    font-family: "Prompt", "Leelawadee UI", Tahoma, sans-serif;
+  }
+  h1, h2, h3 { color: var(--navy); line-height: 1.3; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 700; }
+  h3 { font-size: 1.15rem; font-weight: 600; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  /* header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); font-weight: 700; font-size: 1.1rem; }
+  .cross {
+    width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--orange);
+    display: grid; place-items: center;
+  }
+  .cross::before {
+    content: ""; width: 20px; height: 20px; background: #fff;
+    clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%);
+  }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav a { text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--navy-soft); padding: 8px 12px; border-radius: 999px; }
+  nav a:hover, nav a:focus-visible { background: #fdeedd; color: var(--orange-deep); }
+
+  /* hero */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #fff 0%, #fff4e6 100%);
+    padding: clamp(56px, 9vw, 110px) 0 0;
+  }
+  .hero .eyebrow {
+    display: inline-block; font-family: "Prompt", sans-serif; font-weight: 600; font-size: .95rem;
+    color: var(--orange-deep); background: #fdeedd; border: 1px solid #f8d4ad; border-radius: 999px; padding: 4px 16px;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700; margin: 18px 0 14px; }
+  .hero h1 span { color: var(--orange); }
+  .hero .lead { max-width: 46ch; font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--navy-soft); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 600; padding: 12px 26px; border-radius: 999px;
+    border: 2px solid var(--orange); transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232, 115, 12, .25); }
+  .btn.primary { background: var(--orange); color: #fff; }
+  .btn.ghost { color: var(--orange-deep); background: #fff; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; position: relative; z-index: 1; }
+  .tile {
+    background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--gold);
+    border-radius: var(--radius); padding: 20px 22px; box-shadow: 0 10px 30px rgba(28, 34, 96, .07);
+  }
+  .tile b { display: block; font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; color: var(--navy); line-height: 1.15; }
+  .tile small { font-size: 1rem; color: var(--muted); }
+  .wave { display: block; width: 100%; height: clamp(70px, 11vw, 150px); margin-top: -40px; }
+
+  /* sections */
+  section { padding: clamp(56px, 8vw, 96px) 0; }
+  .kicker { font-family: "Prompt", sans-serif; font-weight: 600; color: var(--orange-deep); font-size: .95rem; letter-spacing: .04em; }
+  .section-head { max-width: 62ch; margin-bottom: 36px; }
+  .section-head p { color: var(--muted); margin-top: 10px; }
+  .alt { background: var(--paper); }
+
+  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; }
+  .network { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .network li {
+    display: flex; align-items: center; gap: 12px; background: var(--cream); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 16px; font-weight: 500;
+  }
+  .network li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex: none; }
+  .network li.here { background: #fdeedd; border-color: #f8d4ad; color: var(--navy); font-weight: 600; }
+  .network li.here::before { background: var(--orange); }
+
+  .vm { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .vm article { border-radius: var(--radius); padding: 32px; }
+  .vm .vision { background: var(--navy); color: #eef0ff; }
+  .vm .vision h3 { color: #ffd9a8; }
+  .vm .mission { background: var(--paper); border: 1px solid var(--line); }
+  .vm h3 { font-size: 1.4rem; margin-bottom: 12px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card .num { font-family: "Prompt", sans-serif; font-weight: 700; color: var(--gold); font-size: .95rem; }
+  .card ul { margin: 0; padding-left: 1.15em; color: var(--muted); display: grid; gap: 6px; }
+  .card li::marker { color: var(--orange); }
+
+  .units { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .unit { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .unit p { color: var(--muted); margin-top: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
+  .chips li { background: #fdeedd; color: var(--orange-deep); border-radius: 999px; padding: 2px 14px; font-size: .95rem; font-weight: 600; }
+
+  /* statistics */
+  .stats-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: start; }
+  .panel { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .panel h3 { margin-bottom: 4px; }
+  .panel .sub { color: var(--muted); font-size: .95rem; }
+  .legend { display: flex; gap: 18px; margin: 14px 0 6px; font-size: .95rem; color: var(--ink); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .chart text { font-family: "Sarabun", sans-serif; font-size: 13px; fill: var(--muted); }
+  .chart .grid { stroke: var(--line); stroke-width: 1; }
+  .chart .hit { fill: transparent; cursor: default; }
+  .chart .hit:hover, .chart .hit:focus { fill: rgba(28, 34, 96, .06); outline: none; }
+  .tip {
+    position: absolute; pointer-events: none; background: var(--navy); color: #fff; border-radius: 10px;
+    padding: 8px 12px; font-size: .9rem; line-height: 1.5; white-space: nowrap; transform: translate(-50%, -100%);
+    opacity: 0; transition: opacity .12s;
+  }
+  .tip.on { opacity: 1; }
+  .tip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 6px; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .98rem; margin-top: 12px; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-family: "Prompt", sans-serif; font-weight: 600; color: var(--navy); font-size: .9rem; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .rank { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: r; display: grid; gap: 10px; }
+  .rank li { counter-increment: r; display: grid; grid-template-columns: 34px 78px 1fr; gap: 10px; align-items: baseline; }
+  .rank li::before {
+    content: counter(r); font-family: "Prompt", sans-serif; font-weight: 700; color: #fff; background: var(--orange);
+    width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .9rem;
+  }
+  .rank code { font-family: "Prompt", sans-serif; font-weight: 600; color: var(--navy); font-size: 1rem; }
+  .rank span { color: var(--muted); }
+  .stack { display: grid; gap: 24px; }
+  .stats-grid > *, .stack > * { min-width: 0; }
+
+  footer { background: var(--navy); color: #d9dcf5; padding: 44px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+  footer .brand { color: #fff; }
+  footer small { font-size: .95rem; }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .about, .vm, .stats-grid, .units { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: 1fr; }
+    .rank li { grid-template-columns: 34px 1fr; }
+    .rank span { grid-column: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .tip { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="cross" aria-hidden="true"></span>โรงพยาบาลปิยะเวชช์ บ่อวิน</a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#about">เกี่ยวกับเรา</a>
+      <a href="#vision">วิสัยทัศน์</a>
+      <a href="#standards">มาตรฐานบริการ</a>
+      <a href="#units">หน่วยบริการ</a>
+      <a href="#stats">สถิติ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">โรงพยาบาลทั่วไปขนาดกลาง</span>
+      <h1>โรงพยาบาล<span>ปิยะเวชช์</span> บ่อวิน</h1>
+      <p class="lead">อยู่ในใจของชุมชน เป็นมิตรแท้ของชุมชน และเติบโตไปพร้อมกับชุมชน ด้วยการสร้างเสริมสุขภาพควบคู่ไปกับการดูแลรักษา</p>
+      <div class="cta">
+        <a class="btn primary" href="#standards">มาตรฐานบริการของเรา</a>
+        <a class="btn ghost" href="#about">รู้จักโรงพยาบาล</a>
+      </div>
+      <div class="tiles">
+        <div class="tile"><b>55 เตียง</b><small>โรงพยาบาลทั่วไปขนาดกลาง</small></div>
+        <div class="tile"><b>พ.ศ. 2551</b><small>เปิดให้บริการเมื่อวันที่ 9 มกราคม</small></div>
+        <div class="tile"><b>4 แห่ง</b><small>โรงพยาบาลในเครือปิยะเวชช์</small></div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 96 C 260 20 520 150 800 92 C 1060 40 1260 60 1440 104 V150 H0Z" fill="#f6b25e"/>
+      <path d="M0 118 C 300 50 560 160 860 108 C 1100 68 1290 84 1440 122 V150 H0Z" fill="#e8730c"/>
+      <path d="M0 138 C 320 96 620 160 900 132 C 1140 108 1300 118 1440 140 V150 H0Z" fill="#fff8ef"/>
+    </svg>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <p class="kicker">ข้อมูลโรงพยาบาล</p>
+        <h2>ดูแลสุขภาพของคนบ่อวินมาตั้งแต่ปี 2551</h2>
+        <p style="margin-top:16px">โรงพยาบาลปิยะเวชช์ บ่อวิน เป็นโรงพยาบาลทั่วไปขนาดกลาง ขนาด 55 เตียง เปิดให้บริการเมื่อวันที่ 9 มกราคม พ.ศ. 2551 และทำงานร่วมกับโรงพยาบาลในเครืออีก 3 โรงพยาบาล เพื่อดูแลสุขภาพของประชาชนในชุมชนอย่างต่อเนื่อง</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:14px">โรงพยาบาลในเครือ</h3>
+        <ul class="network">
+          <li class="here">โรงพยาบาลปิยะเวชช์ บ่อวิน</li>
+          <li>โรงพยาบาลปิยะเวชช์ ระยอง</li>
+          <li>โรงพยาบาลปิยะเวชช์ นิคมพัฒนา</li>
+          <li>โรงพยาบาลปิยะเวชช์ ปลวกแดง</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">วิสัยทัศน์ และพันธกิจ</p>
+        <h2>ผู้นำด้านการสร้างเสริมสุขภาพ</h2>
+      </div>
+      <div class="vm">
+        <article class="vision">
+          <h3>วิสัยทัศน์</h3>
+          <p>เราจะเป็นโรงพยาบาลเอกชนแห่งแรกที่สร้างความแตกต่าง ด้วยการเป็นผู้นำด้านการสร้างเสริมสุขภาพ ควบคู่ไปกับการดูแลสุขภาพของประชาชนในชุมชน อยู่ในใจของชุมชน เป็นมิตรแท้ของชุมชน และเติบโตไปพร้อมกับชุมชน</p>
+        </article>
+        <article class="mission">
+          <h3>พันธกิจ</h3>
+          <p>เน้นการสร้างเสริม ควบคู่กับการรักษา ป้องกัน ฟื้นฟูสุขภาพของประชาชนในชุมชนอย่างมีคุณภาพ และด้วยความเป็นธรรม โดยทีมแพทย์ พยาบาล และบุคลากรที่มีคุณภาพ พร้อมกับมีการพัฒนาคุณภาพการบริการ และการรักษาอย่างต่อเนื่อง</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="standards" class="alt" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">มาตรฐานบริการทางการแพทย์</p>
+        <h2>พัฒนาให้สอดคล้องกับมาตรฐานสถานพยาบาล</h2>
+        <p>โรงพยาบาลปรับปรุงมาตรฐานการบริการทางการแพทย์ให้สอดคล้องและเป็นไปตามประกาศสำนักงานประกันสังคม</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="num">01</span><h3>บริการผู้ป่วยนอก</h3>
+          <ul>
+            <li>ปรับปรุงการบริการผู้ป่วยนอกให้เป็นไปตามหลักเกณฑ์กำหนดมาตรฐานสถานพยาบาล</li>
+            <li>มีแผนกกายภาพบำบัดให้บริการรักษาและฟื้นฟูในกลุ่มผู้ป่วยต่าง ๆ</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">02</span><h3>บริการเวชระเบียน</h3>
+          <ul>
+            <li>จัดตั้งคณะกรรมการทบทวนความสมบูรณ์ของเวชระเบียน</li>
+            <li>มีการประชุมคณะกรรมการทบทวนความสมบูรณ์ของเวชระเบียน</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">03</span><h3>บริการผู้ป่วยใน</h3>
+          <ul>
+            <li>รถช่วยชีวิตฉุกเฉินประจำหอผู้ป่วย ตรวจเช็คยาและอุปกรณ์ให้พร้อมใช้งานทุกเวร</li>
+            <li>มีแพทย์เฉพาะทางที่ได้รับวุฒิบัตรหรืออนุมัติจากแพทยสภารับผิดชอบผู้ป่วยในแต่ละสาขา ปฏิบัติงานเต็มเวลาหรือเป็นแพทย์ที่ปรึกษา</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">04</span><h3>บริการผู้ป่วยหนัก</h3>
+          <ul>
+            <li>มีแพทย์เวรในปฏิบัติงานนอกเวลาทำการปกติประจำหอผู้ป่วยหนัก</li>
+            <li>มีห้องพักแพทย์อยู่ที่หอผู้ป่วยหนัก</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">05</span><h3>บริการรังสีวิทยา</h3>
+          <ul>
+            <li>มีระบบไฟสัญญาณเตือน (Pilot Lamp) แสดงว่าเครื่องมือรังสีกำลังทำงาน</li>
+            <li>มีอุปกรณ์ช่วยชีวิตและยาที่จำเป็น</li>
+            <li>มีเครื่องดูดเสมหะ และออกซิเจนพร้อมอุปกรณ์</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">06</span><h3>บริการพยาธิวิทยาและชันสูตร</h3>
+          <ul>
+            <li>ตรวจวันหมดอายุของเลือดและคัดเลือดที่หมดอายุออกทุกวัน</li>
+            <li>มีผู้รับผิดชอบตรวจดูลักษณะของเลือดทุกเช้าและทุกครั้งก่อนจ่ายเลือด เพื่อดูการเสื่อมคุณภาพ การติดเชื้อ และความสมบูรณ์ของภาชนะบรรจุ</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">07</span><h3>บริการเภสัชกรรม</h3>
+          <ul>
+            <li>เก็บรักษาและเบิกจ่ายยาเสพติดและวัตถุออกฤทธิ์ต่อจิตประสาทอย่างรัดกุม</li>
+            <li>มีระบบการเก็บรักษายาในคลังยาที่เหมาะสม</li>
+            <li>เภสัชกรตรวจสอบความเหมาะสมของการเก็บยาที่หอผู้ป่วยอย่างสม่ำเสมอทุกเดือน</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="units">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">หน่วยบริการ</p>
+        <h2>ตั้งแต่ห้องผ่าตัดจนถึงงานส่งเสริมสุขภาพเชิงรุก</h2>
+      </div>
+      <div class="units">
+        <article class="unit">
+          <h3>ห้องผ่าตัด (Operating Room)</h3>
+          <p>ให้บริการผ่าตัดในสาขาหลักของโรงพยาบาล</p>
+          <ul class="chips"><li>General Surgery</li><li>OB GYN</li><li>Ortho</li><li>Laser</li></ul>
+        </article>
+        <article class="unit">
+          <h3>แผนกห้องคลอด</h3>
+          <p>ดูแลการคลอดโดยทีมสูตินรีเวชของโรงพยาบาล</p>
+        </article>
+        <article class="unit">
+          <h3>เวชกรรมป้องกันและงานส่งเสริมสุขภาพเชิงรุก</h3>
+          <p>ตรวจสุขภาพก่อนเข้าทำงานและตรวจสุขภาพพนักงาน พร้อมช่วยเหลือการอบรมด้านสุขภาพ เช่น อบรม CPR</p>
+          <ul class="chips"><li>Lung function</li><li>ตรวจตา</li><li>ตรวจหู</li><li>X-ray ปอด</li><li>ตรวจสารเสพติด</li><li>ฉีดวัคซีนพนักงาน</li><li>ปรึกษาปัญหาสุขภาพ</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">สถิติการให้บริการ</p>
+        <h2>ผู้ป่วยในช่วงมกราคม–มิถุนายน</h2>
+        <p>ข้อมูลจากการนำเสนอมาตรฐานสถานพยาบาล ปี 2568</p>
+      </div>
+      <div class="stats-grid">
+        <div class="panel">
+          <h3>จำนวนผู้ป่วยรับใหม่และจำหน่าย</h3>
+          <p class="sub">หน่วย: ราย ต่อเดือน</p>
+          <div class="legend">
+            <span><i style="background:var(--series-a)"></i>รับใหม่ (Admit ทั้งหมด)</span>
+            <span><i style="background:var(--series-b)"></i>จำหน่าย (D/C)</span>
+          </div>
+          <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>เดือน</th><th>รับใหม่</th><th>จำหน่าย</th></tr></thead>
+              <tbody id="admit-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="panel">
+            <h3>ผู้ป่วยรับใหม่และจำหน่ายแต่ละคลินิกบริการ</h3>
+            <p class="sub">หน่วย: ราย ต่อเดือน</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>เดือน</th><th>MED</th><th>SUR</th><th>ORTHO</th><th>GYN</th><th>PED</th></tr></thead>
+                <tbody>
+                  <tr><td>มกราคม</td><td>253</td><td>149</td><td>6</td><td>0</td><td>4</td></tr>
+                  <tr><td>กุมภาพันธ์</td><td>261</td><td>84</td><td>4</td><td>1</td><td>10</td></tr>
+                  <tr><td>มีนาคม</td><td>254</td><td>177</td><td>12</td><td>1</td><td>18</td></tr>
+                  <tr><td>เมษายน</td><td>293</td><td>231</td><td>8</td><td>4</td><td>17</td></tr>
+                  <tr><td>พฤษภาคม</td><td>312</td><td>234</td><td>3</td><td>0</td><td>3</td></tr>
+                  <tr><td>มิถุนายน</td><td>366</td><td>183</td><td>0</td><td>2</td><td>10</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>กลุ่มโรคที่พบมาก 5 อันดับ</h3>
+            <p class="sub">เรียงตามจำนวนผู้ป่วยตามการวินิจฉัยโรค (รหัส ICD-10)</p>
+            <ol class="rank">
+              <li><code>J069</code><span>โรคติดเชื้อทางเดินหายใจส่วนบนเฉียบพลัน</span></li>
+              <li><code>Z000</code><span>การตรวจสุขภาพทั่วไป</span></li>
+              <li><code>A09</code><span>โรคอุจจาระร่วงและกระเพาะอาหารและลำไส้อักเสบ</span></li>
+              <li><code>I10</code><span>โรคความดันโลหิตสูง</span></li>
+              <li><code>R42–R51</code><span>กลุ่มอาการเวียนศีรษะและปวดศีรษะ</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><span class="cross" aria-hidden="true"></span>โรงพยาบาลปิยะเวชช์ บ่อวิน</span>
+    <small>สร้างเสริมสุขภาพ ควบคู่กับการรักษา ป้องกัน และฟื้นฟู</small>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var data = [
+    { m: "มกราคม", s: "ม.ค.", admit: 411, dc: 224 },
+    { m: "กุมภาพันธ์", s: "ก.พ.", admit: 357, dc: 190 },
+    { m: "มีนาคม", s: "มี.ค.", admit: 462, dc: 255 },
+    { m: "เมษายน", s: "เม.ย.", admit: 565, dc: 262 },
+    { m: "พฤษภาคม", s: "พ.ค.", admit: 552, dc: 267 },
+    { m: "มิถุนายน", s: "มิ.ย.", admit: 567, dc: 269 }
+  ];
+  var A = "#3f51b5", B = "#e8730c";
+  var W = 600, H = 300, L = 44, R = 8, T = 12, Bm = 32, MAX = 600;
+  var plotW = W - L - R, plotH = H - T - Bm, group = plotW / data.length, bar = 26, gap = 2;
+  var y = function (v) { return T + plotH - (v / MAX) * plotH; };
+  var ns = "http://www.w3.org/2000/svg";
+  var el = function (name, attrs, text) {
+    var n = document.createElementNS(ns, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  var barPath = function (x, v) {
+    var top = y(v), base = y(0), r = 4;
+    return "M" + x + " " + base + "V" + (top + r) + "Q" + x + " " + top + " " + (x + r) + " " + top +
+      "H" + (x + bar - r) + "Q" + (x + bar) + " " + top + " " + (x + bar) + " " + (top + r) + "V" + base + "Z";
+  };
+
+  var chart = document.getElementById("chart"), tip = document.getElementById("tip");
+  var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "กราฟแท่งจำนวนผู้ป่วยรับใหม่และจำหน่ายรายเดือน มกราคมถึงมิถุนายน" });
+  [0, 200, 400, 600].forEach(function (v) {
+    svg.appendChild(el("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) }));
+    svg.appendChild(el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v));
+  });
+  var rows = document.getElementById("admit-rows");
+  data.forEach(function (d, i) {
+    var cx = L + group * i + group / 2, x0 = cx - bar - gap / 2;
+    svg.appendChild(el("path", { d: barPath(x0, d.admit), fill: A }));
+    svg.appendChild(el("path", { d: barPath(x0 + bar + gap, d.dc), fill: B }));
+    svg.appendChild(el("text", { x: cx, y: H - 10, "text-anchor": "middle" }, d.s));
+    var hit = el("rect", { class: "hit", x: L + group * i, y: T, width: group, height: plotH, tabindex: 0,
+      "aria-label": d.m + " รับใหม่ " + d.admit + " ราย จำหน่าย " + d.dc + " ราย" });
+    var show = function () {
+      tip.innerHTML = "<b>" + d.m + "</b><br><i style='background:" + A + "'></i>รับใหม่ " + d.admit +
+        " ราย<br><i style='background:" + B + "'></i>จำหน่าย " + d.dc + " ราย";
+      tip.style.left = (cx / W * 100) + "%";
+      tip.style.top = (y(d.admit) / H * 100) + "%";
+      tip.style.marginTop = "-8px";
+      tip.classList.add("on");
+    };
+    var hide = function () { tip.classList.remove("on"); };
+    hit.addEventListener("mouseenter", show);
+    hit.addEventListener("focus", show);
+    hit.addEventListener("mouseleave", hide);
+    hit.addEventListener("blur", hide);
+    svg.appendChild(hit);
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + d.m + "</td><td>" + d.admit + "</td><td>" + d.dc + "</td>";
+    rows.appendChild(tr);
+  });
+  chart.appendChild(svg);
+})();
+</script>
+</body>
+</html>
