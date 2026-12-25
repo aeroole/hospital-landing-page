@@ -1,0 +1,4 @@
+# Local design research, concept images, backups and browser-review screenshots.
+/design/
+__pycache__/
+*.pyc
