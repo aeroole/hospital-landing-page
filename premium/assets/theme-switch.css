@@ -79,3 +79,5 @@ body { padding-top: var(--switch-h) }
   .theme-switch a { flex: 1; padding-inline: 4px }
   .theme-switch a small { display: none }
 }
+@media (max-width: 1280px) { .theme-switch .hours { display: none } .switch-inner { justify-content: center } }
+@media (max-width: 900px) { .theme-switch a small { display: none } }

@@ -24,3 +24,5 @@ html { scroll-padding-top: calc(var(--switch-h) + 24px); }
   .theme-switch a { flex: 1; padding: 0 6px; font-size: 14px; }
   .theme-switch a small { display: none; }
 }
+/* five tabs: drop the helper text earlier so every tab stays on one row */
+@media (max-width: 900px) { .theme-switch span { display: none; } .theme-switch a small { display: none; } }
